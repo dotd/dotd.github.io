@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" role="img" aria-label="לולאת המשוב בשתי קריאות. מטרה נכנסת למשווה, שמחשב את השגיאה בין המטרה לתצפית. השגיאה מפעילה בקר, שמפעיל מפעיל, שפועל על העולם. חיישן מודד את העולם ומזין את התצפית חזרה למשווה. בקריאת המכונה: לפגוע במטוס, החוזה, כן התותח, המטוס בטיסה, מכ&quot;ם. בקריאת בעל החיים: להרים את העיפרון, מערכת העצבים, שרירי הזרוע, היד והעיפרון, עיניים ותחושת מנח.">
+  <style>
+    text { font-family: 'Noto Sans Hebrew', 'Inter', -apple-system, sans-serif; }
+    .title { font-size: 23px; font-weight: 700; fill: #1a1a1a; direction: rtl; }
+    .sub { font-size: 13px; fill: #555; direction: rtl; }
+    .box { fill: #f0eeea; stroke: #5a4a30; stroke-width: 1.5; }
+    .lbl { font-size: 15px; font-weight: 700; fill: #1a1a1a; direction: rtl; }
+    .m { font-size: 12px; fill: #5a4a30; direction: rtl; }
+    .a { font-size: 12px; fill: #8f7f58; direction: rtl; }
+    .note { font-size: 12px; fill: #555; direction: rtl; }
+    .arrow { stroke: #1a1a1a; stroke-width: 1.6; fill: none; marker-end: url(#ah); }
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/>
+    </marker>
+  </defs>
+
+  <text class="title" x="882" y="34" text-anchor="start">לולאה אחת, שני גופים</text>
+  <text class="sub" x="882" y="58" text-anchor="start">הטענה של וינר: התותח והזרוע נשלטים באותו מנגנון &#8212; משוב שלילי.</text>
+
+  <rect x="870" y="78" width="12" height="12" fill="#5a4a30"/>
+  <text class="m" x="862" y="89" text-anchor="start">מכונה: תותח הנ&quot;מ, שנות הארבעים</text>
+  <rect x="580" y="78" width="12" height="12" fill="#8f7f58"/>
+  <text class="a" x="572" y="89" text-anchor="start">בעל חיים: יד שמושטת אל עיפרון</text>
+
+  <!-- goal (right) -->
+  <rect class="box" x="762" y="140" width="120" height="96" rx="6"/>
+  <text class="lbl" x="822" y="166" text-anchor="middle">מטרה</text>
+  <text class="m" x="822" y="192" text-anchor="middle">לפגוע במטוס</text>
+  <text class="a" x="822" y="214" text-anchor="middle">להרים את העיפרון</text>
+
+  <!-- comparator -->
+  <circle cx="700" cy="188" r="26" fill="#fafaf8" stroke="#5a4a30" stroke-width="1.5"/>
+  <text x="700" y="195" text-anchor="middle" style="font-size:22px;fill:#1a1a1a">&#8722;</text>
+  <text class="note" x="700" y="132" text-anchor="middle">השוואה</text>
+  <text class="note" x="690" y="262" text-anchor="start">שגיאה =</text>
+  <text class="note" x="690" y="278" text-anchor="start">מטרה פחות תצפית</text>
+
+  <!-- controller -->
+  <rect class="box" x="468" y="140" width="170" height="96" rx="6"/>
+  <text class="lbl" x="553" y="166" text-anchor="middle">בקר</text>
+  <text class="m" x="553" y="192" text-anchor="middle">החוזה</text>
+  <text class="a" x="553" y="214" text-anchor="middle">מערכת העצבים</text>
+
+  <!-- actuator -->
+  <rect class="box" x="254" y="140" width="170" height="96" rx="6"/>
+  <text class="lbl" x="339" y="166" text-anchor="middle">מפעיל</text>
+  <text class="m" x="339" y="192" text-anchor="middle">כן התותח</text>
+  <text class="a" x="339" y="214" text-anchor="middle">שרירי הזרוע</text>
+
+  <!-- world -->
+  <rect class="box" x="20" y="140" width="190" height="96" rx="6"/>
+  <text class="lbl" x="115" y="166" text-anchor="middle">עולם</text>
+  <text class="m" x="115" y="192" text-anchor="middle">המטוס בטיסה</text>
+  <text class="a" x="115" y="214" text-anchor="middle">היד והעיפרון</text>
+
+  <!-- sensor -->
+  <rect class="box" x="254" y="320" width="170" height="96" rx="6"/>
+  <text class="lbl" x="339" y="346" text-anchor="middle">חיישן</text>
+  <text class="m" x="339" y="372" text-anchor="middle">מכ&quot;ם, מד-טווח</text>
+  <text class="a" x="339" y="394" text-anchor="middle">עיניים, תחושת מנח</text>
+
+  <path class="arrow" d="M762,188 L728,188"/>
+  <path class="arrow" d="M674,188 L640,188"/>
+  <path class="arrow" d="M468,188 L426,188"/>
+  <path class="arrow" d="M254,188 L212,188"/>
+  <path class="arrow" d="M115,236 L115,368 L252,368"/>
+  <path class="arrow" d="M424,368 L700,368 L700,216"/>
+  <text class="note" x="570" y="360" text-anchor="middle">משוב: מה שקרה בפועל</text>
+
+  <text class="note" x="882" y="452" text-anchor="start">וינר קרא ללולאה כולה קיברנטיקה, מהמילה היוונית קיברנטס &#8212; הקברניט.</text>
+</svg>

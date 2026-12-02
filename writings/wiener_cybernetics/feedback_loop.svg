@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" role="img" aria-label="The feedback loop in two readings. A goal enters a comparator, which computes the error between the goal and what is observed. The error drives a controller, which drives an actuator, which acts on the world. A sensor measures the world and feeds the observation back to the comparator. In the machine reading: hit the aircraft, the predictor, the gun mount, the aircraft in flight, radar. In the animal reading: pick up the pencil, the nervous system, the muscles of the arm, the hand and the pencil, eyes and the sense of position.">
+  <style>
+    text { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .title { font-size: 23px; font-weight: 700; fill: #1a1a1a; }
+    .sub { font-size: 13px; fill: #555; }
+    .box { fill: #f0eeea; stroke: #5a4a30; stroke-width: 1.5; }
+    .lbl { font-size: 15px; font-weight: 700; fill: #1a1a1a; }
+    .m { font-size: 12px; fill: #5a4a30; }
+    .a { font-size: 12px; fill: #8f7f58; font-style: italic; }
+    .note { font-size: 12px; fill: #555; }
+    .arrow { stroke: #1a1a1a; stroke-width: 1.6; fill: none; marker-end: url(#ah); }
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/>
+    </marker>
+  </defs>
+
+  <text class="title" x="18" y="34">One Loop, Two Bodies</text>
+  <text class="sub" x="18" y="58">Wiener&#8217;s claim: the gun and the arm are governed by the same mechanism, negative feedback.</text>
+
+  <!-- legend -->
+  <rect x="18" y="78" width="12" height="12" fill="#5a4a30"/>
+  <text class="m" x="36" y="89">machine: the anti-aircraft gun, 1940s</text>
+  <rect x="300" y="78" width="12" height="12" fill="#8f7f58"/>
+  <text class="a" x="318" y="89">animal: a hand reaching for a pencil</text>
+
+  <!-- goal -->
+  <rect class="box" x="18" y="140" width="120" height="96" rx="6"/>
+  <text class="lbl" x="78" y="166" text-anchor="middle">Goal</text>
+  <text class="m" x="78" y="192" text-anchor="middle">hit the aircraft</text>
+  <text class="a" x="78" y="214" text-anchor="middle">pick up the pencil</text>
+
+  <!-- comparator -->
+  <circle cx="200" cy="188" r="26" fill="#fafaf8" stroke="#5a4a30" stroke-width="1.5"/>
+  <text x="200" y="195" text-anchor="middle" style="font-size:22px;fill:#1a1a1a">&#8722;</text>
+  <text class="note" x="200" y="132" text-anchor="middle">compare</text>
+  <text class="note" x="210" y="262">error =</text>
+  <text class="note" x="210" y="278">goal &#8722; observed</text>
+
+  <!-- controller -->
+  <rect class="box" x="262" y="140" width="170" height="96" rx="6"/>
+  <text class="lbl" x="347" y="166" text-anchor="middle">Controller</text>
+  <text class="m" x="347" y="192" text-anchor="middle">the predictor</text>
+  <text class="a" x="347" y="214" text-anchor="middle">the nervous system</text>
+
+  <!-- actuator -->
+  <rect class="box" x="476" y="140" width="170" height="96" rx="6"/>
+  <text class="lbl" x="561" y="166" text-anchor="middle">Actuator</text>
+  <text class="m" x="561" y="192" text-anchor="middle">the gun mount</text>
+  <text class="a" x="561" y="214" text-anchor="middle">the muscles of the arm</text>
+
+  <!-- world -->
+  <rect class="box" x="690" y="140" width="190" height="96" rx="6"/>
+  <text class="lbl" x="785" y="166" text-anchor="middle">World</text>
+  <text class="m" x="785" y="192" text-anchor="middle">the aircraft in flight</text>
+  <text class="a" x="785" y="214" text-anchor="middle">the hand and the pencil</text>
+
+  <!-- sensor -->
+  <rect class="box" x="476" y="320" width="170" height="96" rx="6"/>
+  <text class="lbl" x="561" y="346" text-anchor="middle">Sensor</text>
+  <text class="m" x="561" y="372" text-anchor="middle">radar, range-finder</text>
+  <text class="a" x="561" y="394" text-anchor="middle">eyes, sense of position</text>
+
+  <!-- arrows -->
+  <path class="arrow" d="M138,188 L172,188"/>
+  <path class="arrow" d="M226,188 L260,188"/>
+  <path class="arrow" d="M432,188 L474,188"/>
+  <path class="arrow" d="M646,188 L688,188"/>
+  <path class="arrow" d="M785,236 L785,368 L648,368"/>
+  <path class="arrow" d="M476,368 L200,368 L200,216"/>
+  <text class="note" x="330" y="360" text-anchor="middle">feedback: what actually happened</text>
+
+  <text class="note" x="18" y="452">Wiener&#8217;s word for the whole loop was cybernetics, from the Greek kybern&#275;t&#275;s, the steersman.</text>
+</svg>

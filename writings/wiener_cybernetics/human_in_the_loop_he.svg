@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 450" role="img" aria-label="היכן המנתח יושב בלולאה, בשלושה לוחות. מימין, רמות 0 עד 1: המנתח הוא הבקר, מפעיל את הרובוט, שפועל על המטופל, והמנתח רואה את התוצאה. באמצע, רמות 2 עד 3: מדיניות נלמדת היא הבקר והמנתח מפקח, ויכול לעצור את הרובוט או להשתלט. משמאל, רמות 4 עד 5: המדיניות מריצה את הלולאה והמנתח רק קובע את המטרה מבחוץ. סימון בין הלוח האמצעי לשמאלי אומר שכאן חל התנאי של וינר מ-1960: ברגע שאיננו יכולים להתערב בזמן, התכלית חייבת להיות נכונה.">
+  <style>
+    text { font-family: 'Noto Sans Hebrew', 'Inter', -apple-system, sans-serif; }
+    .title { font-size: 23px; font-weight: 700; fill: #1a1a1a; direction: rtl; }
+    .sub { font-size: 13px; fill: #555; direction: rtl; }
+    .ph { font-size: 15px; font-weight: 700; fill: #1a1a1a; direction: rtl; }
+    .pl { font-size: 12px; font-weight: 600; fill: #555; direction: rtl; }
+    .box { fill: #f0eeea; stroke: #5a4a30; stroke-width: 1.5; }
+    .hum { fill: #5a4a30; }
+    .humtxt { font-size: 13px; font-weight: 600; fill: #fff; }
+    .lbl { font-size: 13px; font-weight: 600; fill: #1a1a1a; direction: rtl; }
+    .note { font-size: 12px; fill: #555; direction: rtl; }
+    .arrow { stroke: #1a1a1a; stroke-width: 1.5; fill: none; marker-end: url(#ah); }
+    .dash { stroke: #a89878; stroke-width: 1.5; fill: none; stroke-dasharray: 5 4; marker-end: url(#ahd); }
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/></marker>
+    <marker id="ahd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a89878"/></marker>
+  </defs>
+
+  <text class="title" x="882" y="34" text-anchor="start">היכן המנתח יושב בלולאה</text>
+  <text class="sub" x="882" y="58" text-anchor="start">רמות האוטונומיה של הרובוטיקה הכירורגית, כשאלה של מיקום.</text>
+
+  <!-- Panel A (right) -->
+  <text class="pl" x="870" y="100" text-anchor="start">רמות 0 עד 1</text>
+  <text class="ph" x="870" y="122" text-anchor="start">המנתח כבקר</text>
+  <rect class="hum" x="760" y="160" width="110" height="52" rx="6"/>
+  <text class="humtxt" x="815" y="191" text-anchor="middle">מנתח</text>
+  <rect class="box" x="630" y="160" width="100" height="52" rx="6"/>
+  <text class="lbl" x="680" y="191" text-anchor="middle">רובוט</text>
+  <rect class="box" x="630" y="270" width="100" height="52" rx="6"/>
+  <text class="lbl" x="680" y="301" text-anchor="middle">מטופל</text>
+  <path class="arrow" d="M760,186 L732,186"/>
+  <path class="arrow" d="M680,212 L680,268"/>
+  <path class="arrow" d="M730,296 L815,296 L815,214"/>
+  <text class="note" x="870" y="360" text-anchor="start">האדם סוגר את הלולאה.</text>
+  <text class="note" x="870" y="378" text-anchor="start">כל תנועה היא פקודה אנושית.</text>
+
+  <!-- Panel B (middle) -->
+  <text class="pl" x="580" y="100" text-anchor="start">רמות 2 עד 3</text>
+  <text class="ph" x="580" y="122" text-anchor="start">המנתח כמפקח</text>
+  <rect class="box" x="470" y="160" width="110" height="52" rx="6"/>
+  <text class="lbl" x="525" y="191" text-anchor="middle">מדיניות נלמדת</text>
+  <rect class="box" x="340" y="160" width="100" height="52" rx="6"/>
+  <text class="lbl" x="390" y="191" text-anchor="middle">רובוט</text>
+  <rect class="box" x="340" y="270" width="100" height="52" rx="6"/>
+  <text class="lbl" x="390" y="301" text-anchor="middle">מטופל</text>
+  <path class="arrow" d="M470,186 L442,186"/>
+  <path class="arrow" d="M390,212 L390,268"/>
+  <path class="arrow" d="M440,296 L525,296 L525,214"/>
+  <rect class="hum" x="322" y="76" width="84" height="30" rx="6"/>
+  <text class="humtxt" x="364" y="96" text-anchor="middle">מנתח</text>
+  <path class="dash" d="M364,106 L378,158"/>
+  <text class="note" x="580" y="360" text-anchor="start">המכונה סוגרת את הלולאה;</text>
+  <text class="note" x="580" y="378" text-anchor="start">האדם צופה ויכול לעצור.</text>
+
+  <!-- boundary -->
+  <line x1="306" y1="80" x2="306" y2="400" stroke="#a89878" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text class="note" x="306" y="420" text-anchor="middle">הקו של וינר, 1960: כשאיננו יכולים</text>
+  <text class="note" x="306" y="436" text-anchor="middle">להתערב בזמן, התכלית חייבת להיות נכונה.</text>
+
+  <!-- Panel C (left) -->
+  <text class="pl" x="280" y="100" text-anchor="start">רמות 4 עד 5</text>
+  <text class="ph" x="280" y="122" text-anchor="start">המנתח מחוץ ללולאה</text>
+  <rect class="box" x="170" y="160" width="110" height="52" rx="6"/>
+  <text class="lbl" x="225" y="191" text-anchor="middle">מדיניות נלמדת</text>
+  <rect class="box" x="40" y="160" width="100" height="52" rx="6"/>
+  <text class="lbl" x="90" y="191" text-anchor="middle">רובוט</text>
+  <rect class="box" x="40" y="270" width="100" height="52" rx="6"/>
+  <text class="lbl" x="90" y="301" text-anchor="middle">מטופל</text>
+  <path class="arrow" d="M170,186 L142,186"/>
+  <path class="arrow" d="M90,212 L90,268"/>
+  <path class="arrow" d="M140,296 L225,296 L225,214"/>
+  <rect x="14" y="76" width="96" height="30" rx="6" fill="#fafaf8" stroke="#5a4a30" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="62" y="96" text-anchor="middle" style="font-size:13px;font-weight:600;fill:#5a4a30">מנתח</text>
+  <text class="note" x="280" y="360" text-anchor="start">האדם קובע את המטרה,</text>
+  <text class="note" x="280" y="378" text-anchor="start">ואז עומד מחוץ ללולאה.</text>
+</svg>
