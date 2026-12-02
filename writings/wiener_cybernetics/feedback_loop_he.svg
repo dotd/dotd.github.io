@@ -17,7 +17,7 @@
   </defs>
 
   <text class="title" x="882" y="34" text-anchor="start">לולאה אחת, שני גופים</text>
-  <text class="sub" x="882" y="58" text-anchor="start">הטענה של וינר: התותח והזרוע נשלטים באותו מנגנון &#8212; משוב שלילי.</text>
+  <text class="sub" x="882" y="58" text-anchor="start">הטענה של וינר: התותח והזרוע נשלטים באותו מנגנון - משוב שלילי.</text>
 
   <rect x="870" y="78" width="12" height="12" fill="#5a4a30"/>
   <text class="m" x="862" y="89" text-anchor="start">מכונה: תותח הנ&quot;מ, שנות הארבעים</text>
@@ -69,5 +69,5 @@
   <path class="arrow" d="M424,368 L700,368 L700,216"/>
   <text class="note" x="570" y="360" text-anchor="middle">משוב: מה שקרה בפועל</text>
 
-  <text class="note" x="882" y="452" text-anchor="start">וינר קרא ללולאה כולה קיברנטיקה, מהמילה היוונית קיברנטס &#8212; הקברניט.</text>
+  <text class="note" x="882" y="452" text-anchor="start">וינר קרא ללולאה כולה קיברנטיקה, מהמילה היוונית קיברנטס - הקברניט.</text>
 </svg>

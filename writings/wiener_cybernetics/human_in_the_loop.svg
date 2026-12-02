@@ -22,7 +22,7 @@
   <text class="sub" x="18" y="58">The autonomy levels of surgical robotics, read as a question of placement.</text>
 
   <!-- Panel A -->
-  <text class="pl" x="30" y="100">LEVELS 0&#8211;1</text>
+  <text class="pl" x="30" y="100">LEVELS 0-1</text>
   <text class="ph" x="30" y="122">Surgeon as controller</text>
   <rect class="hum" x="30" y="160" width="110" height="52" rx="6"/>
   <text class="humtxt" x="85" y="191" text-anchor="middle">Surgeon</text>
@@ -37,7 +37,7 @@
   <text class="note" x="30" y="378">Every motion is a human command.</text>
 
   <!-- Panel B -->
-  <text class="pl" x="320" y="100">LEVELS 2&#8211;3</text>
+  <text class="pl" x="320" y="100">LEVELS 2-3</text>
   <text class="ph" x="320" y="122">Surgeon as supervisor</text>
   <rect class="box" x="320" y="160" width="110" height="52" rx="6"/>
   <text class="lbl" x="375" y="191" text-anchor="middle">Learned policy</text>
@@ -60,7 +60,7 @@
   <text class="note" x="594" y="436" text-anchor="middle">interfere in time, the purpose must be right.</text>
 
   <!-- Panel C -->
-  <text class="pl" x="620" y="100">LEVELS 4&#8211;5</text>
+  <text class="pl" x="620" y="100">LEVELS 4-5</text>
   <text class="ph" x="620" y="122">Surgeon outside the loop</text>
   <rect class="box" x="620" y="160" width="110" height="52" rx="6"/>
   <text class="lbl" x="675" y="191" text-anchor="middle">Learned policy</text>
