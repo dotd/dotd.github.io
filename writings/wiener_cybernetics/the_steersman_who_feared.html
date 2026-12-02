@@ -349,6 +349,28 @@
         color: var(--color-text-secondary);
         margin-bottom: 0.5rem;
       }
+
+      .definition {
+        margin-top: 1.8rem;
+        padding: 0.9rem 1.1rem;
+        background: var(--color-tag-bg);
+        border-left: 2px solid #c4bdb1;
+        max-width: 36rem;
+        font-family: var(--font-sans);
+        font-size: 0.92rem;
+        line-height: 1.6;
+        color: #333;
+      }
+
+      .definition-label {
+        display: block;
+        font-size: 0.72rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--color-text-secondary);
+        margin-bottom: 0.35rem;
+      }
     </style>
   </head>
   <body>
@@ -375,6 +397,15 @@
           <div class="article-meta">By Dotan Di Castro</div>
           <div class="lang-switch">
             <a href="the_steersman_who_feared_he.html" lang="he" dir="rtl">גרסה עברית</a>
+          </div>
+          <div class="definition">
+            <span class="definition-label">AI alignment, today</span>
+            The effort to make AI systems pursue the goals their designers and
+            users actually intend, and to keep them doing so as the systems
+            become more capable. In practice it spans training methods that
+            shape a model's behavior and values, evaluations that test whether
+            those values hold under pressure, and oversight that lets humans
+            detect and correct a system that has drifted.
           </div>
         </div>
       </header>
