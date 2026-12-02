@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" role="img" aria-label="סולם ההקשר: כמות המידע לאות באנגלית ככל שמביאים בחשבון יותר הקשר, לפי שאנון 1951: 4.7 ביט אם כל האותיות שוות, 4.14 לפי שכיחויות, 3.56 לפי זוגות, 3.3 לפי שלשות, כ-2.3 עם עד שמונה אותיות, וכ-1 ביט עם עד מאה אותיות, ממשחק הניחושים.">
+  <style>
+    text { font-family: 'Noto Sans Hebrew', 'Inter', -apple-system, sans-serif; }
+    .title { font-size: 23px; font-weight: 700; fill: #1a1a1a; direction: rtl; }
+    .sub { font-size: 13px; fill: #555; direction: rtl; }
+    .row { font-size: 13px; fill: #1a1a1a; direction: rtl; }
+    .val { font-size: 13px; font-weight: 600; fill: #1a1a1a; }
+    .tick { font-size: 11px; fill: #555; direction: rtl; }
+    .note { font-size: 12px; fill: #555; direction: rtl; }
+  </style>
+  <text class="title" x="882" y="34" text-anchor="start">כמה חדשות יש בכל אות</text>
+  <text class="sub" x="882" y="58" text-anchor="start">ביטים לאות של טקסט אנגלי, ככל שהקורא יודע יותר על מה שקדם לה.</text>
+  <text class="row" x="612" y="113" text-anchor="end">כל אות סבירה באותה מידה</text>
+  <rect x="83.0" y="96" width="517.0" height="26" fill="#5a4a30"/>
+  <text class="val" x="75.0" y="114" text-anchor="end">4.7</text>
+  <text class="row" x="612" y="157" text-anchor="end">שכיחויות האותיות</text>
+  <rect x="144.6" y="140" width="455.4" height="26" fill="#5a4a30"/>
+  <text class="val" x="136.6" y="158" text-anchor="end">4.14</text>
+  <text class="row" x="612" y="201" text-anchor="end">זוגות אותיות</text>
+  <rect x="208.4" y="184" width="391.6" height="26" fill="#5a4a30"/>
+  <text class="val" x="200.4" y="202" text-anchor="end">3.56</text>
+  <text class="row" x="612" y="245" text-anchor="end">שלשות אותיות</text>
+  <rect x="237.0" y="228" width="363.0" height="26" fill="#5a4a30"/>
+  <text class="val" x="229.0" y="246" text-anchor="end">3.3</text>
+  <text class="row" x="612" y="289" text-anchor="end">הקשר של עד 8 אותיות</text>
+  <rect x="347.0" y="272" width="253.0" height="26" fill="#5a4a30"/>
+  <text class="val" x="339.0" y="290" text-anchor="end">&#8776; 2.3</text>
+  <text class="row" x="612" y="333" text-anchor="end">עד 100 אותיות: משחק הניחושים</text>
+  <rect x="490.0" y="316" width="110.0" height="26" fill="#9b8a5f"/>
+  <text class="val" x="482.0" y="334" text-anchor="end">&#8776; 1</text>
+  <line x1="600" y1="362" x2="50" y2="362" stroke="#c4bdb1" stroke-width="1.5"/>
+  <text class="tick" x="600" y="380" text-anchor="middle">0</text>
+  <text class="tick" x="490" y="380" text-anchor="middle">1</text>
+  <text class="tick" x="380" y="380" text-anchor="middle">2</text>
+  <text class="tick" x="270" y="380" text-anchor="middle">3</text>
+  <text class="tick" x="160" y="380" text-anchor="middle">4</text>
+  <text class="tick" x="50" y="380" text-anchor="middle">5</text>
+  <text class="tick" x="50" y="396" text-anchor="middle">ביט</text>
+  <text class="note" x="882" y="416" text-anchor="start">מקור: שאנון, 1951. ארבע השורות הראשונות מחושבות מטבלאות של אנגלית; האחרונה מבוססת על ניחושים של אדם.</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" role="img" aria-label="The ladder of context: bits of information per letter of English as more context is used, from Shannon 1951: 4.7 bits if all letters are equally likely, 4.14 with letter frequencies, 3.56 with pairs, 3.3 with triples, about 2.3 with up to eight letters, and about 1 bit with up to 100 letters, from the guessing game.">
+  <style>
+    text { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .title { font-size: 23px; font-weight: 700; fill: #1a1a1a; }
+    .sub { font-size: 13px; fill: #555; }
+    .row { font-size: 13px; fill: #1a1a1a; }
+    .val { font-size: 13px; font-weight: 600; fill: #1a1a1a; }
+    .tick { font-size: 11px; fill: #555; }
+    .note { font-size: 12px; fill: #555; }
+  </style>
+  <text class="title" x="18" y="34">How Much News Is in Each Letter</text>
+  <text class="sub" x="18" y="58">Bits per letter of English text, as the reader knows more of what came before.</text>
+  <text class="row" x="288" y="114" text-anchor="end">Every letter equally likely</text>
+  <rect x="300" y="96" width="517.0" height="26" fill="#5a4a30"/>
+  <text class="val" x="825.0" y="114">4.7</text>
+  <text class="row" x="288" y="158" text-anchor="end">Letter frequencies</text>
+  <rect x="300" y="140" width="455.4" height="26" fill="#5a4a30"/>
+  <text class="val" x="763.4" y="158">4.14</text>
+  <text class="row" x="288" y="202" text-anchor="end">Pairs of letters</text>
+  <rect x="300" y="184" width="391.6" height="26" fill="#5a4a30"/>
+  <text class="val" x="699.6" y="202">3.56</text>
+  <text class="row" x="288" y="246" text-anchor="end">Triples of letters</text>
+  <rect x="300" y="228" width="363.0" height="26" fill="#5a4a30"/>
+  <text class="val" x="671.0" y="246">3.3</text>
+  <text class="row" x="288" y="290" text-anchor="end">Up to 8 letters of context</text>
+  <rect x="300" y="272" width="253.0" height="26" fill="#5a4a30"/>
+  <text class="val" x="561.0" y="290">&#8776; 2.3</text>
+  <text class="row" x="288" y="334" text-anchor="end">Up to 100 letters: the guessing game</text>
+  <rect x="300" y="316" width="110.0" height="26" fill="#9b8a5f"/>
+  <text class="val" x="418.0" y="334">&#8776; 1</text>
+  <line x1="300" y1="362" x2="850" y2="362" stroke="#c4bdb1" stroke-width="1.5"/>
+  <text class="tick" x="300" y="380" text-anchor="middle">0</text>
+  <text class="tick" x="410" y="380" text-anchor="middle">1</text>
+  <text class="tick" x="520" y="380" text-anchor="middle">2</text>
+  <text class="tick" x="630" y="380" text-anchor="middle">3</text>
+  <text class="tick" x="740" y="380" text-anchor="middle">4</text>
+  <text class="tick" x="850" y="380" text-anchor="middle">5</text>
+  <text class="tick" x="864" y="380">bits</text>
+  <text class="note" x="18" y="416">Source: Shannon, 1951. The first four rows are calculated from tables of English; the last comes from a human guesser.</text>
+</svg>
