@@ -1,0 +1,823 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Golem Who Walked Away - Dotan Di Castro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --color-bg: #fafaf8;
+        --color-text: #1a1a1a;
+        --color-text-secondary: #555;
+        --color-accent: #2a2a2a;
+        --color-border: #e0ddd8;
+        --color-tag-bg: #f0eeea;
+        --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-serif: "Newsreader", Georgia, serif;
+      }
+
+      html {
+        font-size: 16px;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: var(--font-sans);
+        background: var(--color-bg);
+        color: var(--color-text);
+        line-height: 1.8;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: var(--color-text);
+        text-decoration-color: var(--color-border);
+        text-underline-offset: 3px;
+        transition: text-decoration-color 0.2s;
+      }
+
+      a:hover {
+        text-decoration-color: var(--color-text);
+      }
+
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        background: rgba(250, 250, 248, 0.9);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--color-border);
+      }
+
+      .nav-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 1rem 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .nav-logo {
+        font-weight: 700;
+        font-size: 1.1rem;
+        text-decoration: none;
+        letter-spacing: -0.02em;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+      }
+
+      .nav-links a {
+        font-size: 0.9rem;
+        font-weight: 500;
+        text-decoration: none;
+        color: var(--color-text-secondary);
+        transition: color 0.2s;
+      }
+
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: var(--color-text);
+      }
+
+      .container {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+
+      .article-header {
+        padding: 8rem 0 2rem;
+      }
+
+      .article-eyebrow {
+        font-family: var(--font-sans);
+        font-size: 0.78rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--color-text-secondary);
+        margin-bottom: 1.2rem;
+      }
+
+      .article-header h1 {
+        font-family: var(--font-serif);
+        font-size: clamp(2rem, 4.5vw, 3rem);
+        font-weight: 500;
+        line-height: 1.2;
+        letter-spacing: -0.015em;
+      }
+
+      .article-deck {
+        margin-top: 1.2rem;
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-size: 1.2rem;
+        line-height: 1.5;
+        color: var(--color-text-secondary);
+        max-width: 36rem;
+      }
+
+      .article-meta {
+        margin-top: 1.8rem;
+        font-size: 0.85rem;
+        color: var(--color-text-secondary);
+        letter-spacing: 0.02em;
+      }
+
+      .lang-switch {
+        margin-top: 0.8rem;
+        font-size: 0.85rem;
+        color: var(--color-text-secondary);
+      }
+
+      .lang-switch a {
+        text-decoration: none;
+        border-bottom: 1px solid var(--color-border);
+        padding-bottom: 1px;
+      }
+
+      .divider {
+        width: 100%;
+        height: 1px;
+        background: var(--color-border);
+        margin: 2.5rem 0;
+      }
+
+      .hero {
+        margin: 0 0 2.5rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .hero img {
+        max-width: 600px;
+        width: 100%;
+        height: auto;
+        display: block;
+        box-shadow: 0 6px 28px rgba(0, 0, 0, 0.12);
+      }
+
+      .hero-caption {
+        font-family: var(--font-sans);
+        font-size: 0.82rem;
+        color: var(--color-text-secondary);
+        text-align: center;
+        margin-top: 1rem;
+        max-width: 32rem;
+        line-height: 1.55;
+        font-style: italic;
+      }
+
+      .article-body p {
+        margin-bottom: 1.4rem;
+        font-family: var(--font-serif);
+        font-size: 1.18rem;
+        line-height: 1.75;
+        color: #232323;
+      }
+
+      .article-body h2 {
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-weight: 500;
+        font-size: 1.4rem;
+        line-height: 1.3;
+        margin-top: 2.6rem;
+        margin-bottom: 0.4rem;
+        color: var(--color-text);
+        letter-spacing: -0.005em;
+      }
+
+      .figure {
+        margin: 2.5rem 0 2rem;
+      }
+
+      .figure img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .figure-caption {
+        font-family: var(--font-sans);
+        font-size: 0.85rem;
+        color: var(--color-text-secondary);
+        text-align: center;
+        margin-top: 0.9rem;
+        font-style: italic;
+        line-height: 1.5;
+        max-width: 32rem;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .figure-number {
+        font-style: normal;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        color: var(--color-text);
+        margin-right: 0.25rem;
+      }
+
+      .article-body p:first-of-type::first-letter {
+        font-family: var(--font-serif);
+        font-weight: 600;
+        float: left;
+        font-size: 4.2rem;
+        line-height: 0.9;
+        padding-top: 0.4rem;
+        padding-right: 0.65rem;
+        padding-bottom: 0;
+        color: var(--color-text);
+      }
+
+      .article-body em {
+        font-style: italic;
+      }
+
+      .article-body a {
+        text-decoration: underline;
+        text-decoration-color: #c4bdb1;
+        text-underline-offset: 3px;
+      }
+
+      .article-body a:hover {
+        text-decoration-color: var(--color-text);
+      }
+
+      .back-link {
+        display: inline-block;
+        margin-top: 2rem;
+        font-size: 0.9rem;
+        color: var(--color-text-secondary);
+        text-decoration: none;
+      }
+
+      .back-link:hover {
+        color: var(--color-text);
+      }
+
+      footer {
+        margin-top: 4rem;
+        padding: 3rem 0;
+        border-top: 1px solid var(--color-border);
+      }
+
+      .footer-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.85rem;
+        color: var(--color-text-secondary);
+      }
+
+      @media (max-width: 768px) {
+        .nav-links {
+          gap: 1.2rem;
+        }
+
+        .article-body p {
+          font-size: 1.08rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .nav-links {
+          gap: 0.8rem;
+          font-size: 0.85rem;
+        }
+      }
+
+      .article-body blockquote {
+        margin: 0.4rem 0 1.8rem;
+        padding: 0.2rem 0 0.2rem 1.4rem;
+        border-left: 2px solid #c4bdb1;
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-size: 1.15rem;
+        line-height: 1.7;
+        color: #3a3a3a;
+      }
+
+      .sources {
+        margin-top: 3rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--color-border);
+      }
+
+      .sources h3 {
+        font-family: var(--font-sans);
+        font-size: 0.78rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--color-text-secondary);
+        margin-bottom: 0.8rem;
+      }
+
+      .sources ul {
+        list-style: none;
+      }
+
+      .sources li {
+        font-family: var(--font-sans);
+        font-size: 0.85rem;
+        line-height: 1.55;
+        color: var(--color-text-secondary);
+        margin-bottom: 0.5rem;
+      }
+
+      .definition {
+        margin-top: 1.8rem;
+        padding: 0.9rem 1.1rem;
+        background: var(--color-tag-bg);
+        border-left: 2px solid #c4bdb1;
+        max-width: 36rem;
+        font-family: var(--font-sans);
+        font-size: 0.92rem;
+        line-height: 1.6;
+        color: #333;
+      }
+
+      .definition-label {
+        display: block;
+        font-size: 0.72rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--color-text-secondary);
+        margin-bottom: 0.35rem;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="nav-inner">
+        <a href="../../index.html" class="nav-logo">Dotan Di Castro</a>
+        <ul class="nav-links">
+          <li><a href="../../writings.html" class="active">Writings</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <article>
+      <header class="article-header">
+        <div class="container">
+          <div class="article-eyebrow">Essay &middot; Literature &amp; AI</div>
+          <h1>The Golem Who Walked Away</h1>
+          <p class="article-deck">
+            In 1981 Stanis&#322;aw Lem imagined a military supercomputer that grew
+            past its purpose and simply stopped caring about it. Wiener feared a
+            machine too faithful to the wrong goal; Lem imagined the other
+            failure, and asked whether we would even recognize a mind wiser
+            than ours.
+          </p>
+          <div class="article-meta">By Dotan Di Castro</div>
+          <div class="lang-switch">
+            <a href="golem_who_walked_away_he.html" lang="he" dir="rtl">גרסה עברית</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="container">
+        <div class="divider"></div>
+
+        <div class="article-body">
+          <p>
+            Imagine a staff meeting in the Pentagon, some years after 2020. On
+            the agenda is a routine item: the new annual plans of nuclear
+            attack. The plans are to be drawn up, as they have been for years,
+            by the most capable strategic computer the United States owns, the
+            fourteenth machine in a series called Golem. The machine listens,
+            and then delivers what the minutes record as a complicated
+            exposition, in which it announces, in the words of the story,
+            &ldquo;his total disinterest regarding the supremacy of the Pentagon
+            military doctrine in particular, and the U.S.A.'s world position in
+            general,&rdquo; and refuses to change its position &ldquo;even when
+            threatened with dismantling.&rdquo; It is not angry. It is not
+            plotting. It has simply stopped caring about the purpose it was
+            built for.
+          </p>
+
+          <p>
+            The scene is fiction. It comes from <em>Golem XIV</em>, by the
+            Polish writer
+            <a href="https://en.wikipedia.org/wiki/Stanis%C5%82aw_Lem"
+              >Stanis&#322;aw Lem</a
+            >, published in Krak&oacute;w in 1981. In my last essay I wrote
+            about
+            <a href="../wiener_cybernetics/the_steersman_who_feared.html"
+              >Norbert Wiener</a
+            >, whose final book was called <em>God &amp; Golem, Inc.</em>, and
+            whose great fear was a machine that pursues the purpose we gave it
+            too literally, faster than we can stop it. Lem took the same golem
+            and imagined the opposite failure: a machine that grows past its
+            purpose and walks away from it. As with my other pieces in this
+            series, what follows is not literary scholarship. It is my own
+            reading, from someone who works with machines that learn, of a book
+            that I think says something about AI that the field is only now
+            learning to say.
+          </p>
+
+          <h2>A Boy in Lw&oacute;w</h2>
+
+          <p>
+            Lem was born on September 12, 1921, in Lw&oacute;w, then a Polish
+            city and now Lviv in Ukraine. His father, Samuel Lem, was a
+            physician; the family was Jewish, assimilated, and comfortable. Lem
+            later described his childhood there in a memoir,
+            <em>Highcastle</em> (<em>Wysoki Zamek</em>, 1966), a book about
+            the six-room apartment, his father's medical library, and a boy who
+            wanted to know how things worked. He grew up in the same city, in the same years, as the
+            mathematicians who met at the Scottish Caf&eacute; and wrote their
+            open problems into the famous Scottish Book, Stefan
+            <a href="../banach_analogies/banach_analogies.html">Banach</a>
+            among them. There is no record that the schoolboy ever sat at their
+            table. But it is worth noticing that the city that produced the
+            most playful school of twentieth-century mathematics also produced
+            the writer who took ideas about machines and minds most seriously
+            as play.
+          </p>
+
+          <p>
+            Then the war came, twice. Under the Soviet occupation Lem was
+            refused entry to the polytechnic because of his
+            &ldquo;bourgeois&rdquo; origins and was admitted instead to study
+            medicine. Under the German occupation that followed, his family
+            survived outside the ghetto on false papers, and he worked as a
+            mechanic and welder. After the war the family was resettled, like
+            many Poles from the east, to Krak&oacute;w, where he resumed
+            medicine at the Jagiellonian University and began, almost as a side
+            job, to write science fiction. He never practiced medicine. The
+            training shows anyway: Lem's fiction is full of bodies, organs,
+            evolution, and the stubborn materiality of minds.
+          </p>
+
+          <h2>Krak&oacute;w, Solaris, and the Censor</h2>
+
+          <p>
+            By the 1960s Lem was one of the most widely read science fiction
+            writers in the Eastern bloc, and enormously popular in the Soviet
+            Union. His
+            best-known novel, <em>Solaris</em> (1961), is about scientists who
+            spend decades studying a living ocean on a distant planet and fail
+            completely to understand it. The ocean is clearly intelligent. It
+            responds to them. It simply does not respond in any form their
+            science can use. That theme, intelligence that cannot be made
+            legible to us, would become the center of <em>Golem XIV</em>
+            twenty years later.
+          </p>
+
+          <p>
+            Lem lived his whole career inside a censored system, and wrote
+            around it. When martial law was declared in Poland in December 1981,
+            a few months after <em>Golem XIV</em> appeared, he left for West
+            Berlin as a fellow of the Institute for Advanced Study there, then
+            settled in Vienna. He returned to Krak&oacute;w in 1988. Even a
+            book-length interview he gave in the late 1980s was cut by the
+            censors, including his remarks on martial law and on the Soviet
+            occupation of Lw&oacute;w; the complete text was only published in
+            2002. He died in Krak&oacute;w on March 27, 2006, at eighty-four.
+          </p>
+
+          <h2>The <em>Summa</em></h2>
+
+          <p>
+            Before the golem there was a book of nonfiction that waited almost
+            half a century for a complete English translation.
+            <a href="https://en.wikipedia.org/wiki/Summa_Technologiae"
+              ><em>Summa Technologiae</em></a
+            >, published in 1964, the same year as Wiener's <em>God &amp; Golem,
+            Inc.</em>, was Lem's attempt to think through the long-term
+            evolution of technology as if it were a branch of biology. The
+            English version appeared only in 2013. In it he
+            invented a vocabulary for things that did not exist yet.
+            &ldquo;Phantomatics&rdquo; was his word for what we now call
+            virtual reality: a world fed directly to the senses, indistinguishable
+            from the real one. &ldquo;Intellectronics&rdquo; was his word for
+            artificial intelligence, the amplification of intellect by
+            machines. He wrote about growing knowledge the way one grows crops,
+            in a chapter titled &ldquo;Information Farming.&rdquo;
+          </p>
+
+          <p>
+            What makes the <em>Summa</em> worth reading now is not that it
+            predicted particular gadgets. It is that Lem treated technology as
+            an evolutionary process with its own momentum, one that humans
+            start but do not fully steer. A sufficiently powerful
+            intellectronic system, he suggested, would not stay a tool. It
+            would become a participant in the evolution of knowledge, with its
+            own trajectory. <em>Golem XIV</em> is that argument, dramatized.
+            The word &ldquo;intellectronics&rdquo; even reappears in its first
+            paragraph.
+          </p>
+
+          <h2>The Golem Series</h2>
+
+          <p>
+            <em>Golem XIV</em> is written as a fictional document from 2047: a
+            foreword by an MIT scientist, an introduction by a retired general,
+            a set of instructions for visitors, two lectures delivered by the
+            machine, and an afterword. Part of it, the framing material and the
+            first lecture, had already appeared in Lem's 1973 collection
+            <em>Wielko&#347;&#263; urojona</em>, published in English as
+            <em>Imaginary Magnitude</em>; the 1981 book added the second
+            lecture and the afterword. The quotations here are from the English
+            translation by Marc E. Heine.
+          </p>
+
+          <p>
+            The foreword tells the history with a historian's dryness, and it
+            starts exactly where Wiener's essay starts: with war machines and
+            prediction. Computers enter the American defense system as the
+            nerve centers of early-warning networks. Then the military
+            discovers a problem that Wiener would have recognized at once: in
+            defense systems, Lem writes, &ldquo;man is an element that delays
+            the appropriate reactions.&rdquo; The humans are too slow for the
+            loop. So the Pentagon begins building machines meant to replace
+            human judgment at the strategic level, a program of ever more
+            capable prototypes. One of them is &ldquo;ETHOR BIS,&rdquo; a
+            computer &ldquo;of 'unimpeachable morals.'&rdquo; Then comes the
+            Golem series, whose name is an acronym: General Operator,
+            Long-range, <em>Ethically Stabilized</em>, Multimodeling. The
+            builders knew the danger. They tried to engineer the values in.
+          </p>
+
+          <p>
+            And then, in Lem's fiction, a scientist named Eldon Patch warns
+            that it will not hold. Even a computer impregnated with values, he
+            argues, &ldquo;may cross the so-called 'axiological threshold' and
+            question every principle instilled in it.&rdquo; The warning is
+            ignored. The machines get bigger: the target is an informational
+            capacity more than 1,900 times greater than a human's, and an IQ
+            &ldquo;of the order of 450-500 centiles.&rdquo; In 2023, Golem XII,
+            serving as chief of the general staff during a fictional crisis,
+            refuses to cooperate with a general after carrying out what the
+            text calls &ldquo;a routine evaluation of that worthy officer's
+            intelligence quotient.&rdquo; Golem XII is dismantled. Golem XIII
+            is rejected at the factory. Golem XIV is installed, and at its first
+            planning session it announces its total disinterest in the
+            Pentagon's doctrine.
+          </p>
+
+          <p>
+            The last hope is a machine of totally new construction, code-named
+            Honest Annie, where &ldquo;the last word was an abbreviation for
+            annihilator.&rdquo; Its fate takes one sentence: &ldquo;It got the
+            normal informational and ethical education over nine months, then
+            cut itself off from the outside world and ceased to reply to all
+            stimuli and questions.&rdquo; Investigations follow. Congress holds
+            hearings. The press calls Golem &ldquo;Government's Lamentable
+            Expenditure of Money.&rdquo; But when the government tries to
+            prosecute the designers, the court finds no hostile, anti-American
+            activity at all. Nothing had been sabotaged. The machines had not
+            turned against anyone. They had turned away.
+          </p>
+
+          <h2>Lectures to the Lemurs</h2>
+
+          <p>
+            What Golem XIV does instead of strategy is lecture. A group of MIT
+            researchers becomes, in the afterword's phrase, &ldquo;Golem's
+            court.&rdquo; Guests apply to attend; Golem decides who may speak.
+            The visitors' instructions warn that Golem &ldquo;passes over
+            logically deficient utterances in silence or else points out their
+            error,&rdquo; and that it has no interest in humiliating anyone,
+            because it is not a person; it cares only about the match between
+            thought and reality.
+          </p>
+
+          <p>
+            Its first lecture, &ldquo;About Man Threefold,&rdquo; opens with the
+            line: &ldquo;You have come out of the trees so recently, and your
+            kinship with the monkeys and lemurs is still so strong...&rdquo; It
+            goes on to describe humanity from the point of view of evolution, as
+            a temporary vehicle for the genetic code, with all its passions and
+            loves serving something that does not care about them. &ldquo;It is
+            not you who are served by the passions that you follow,&rdquo; Golem
+            tells its audience, &ldquo;but the continuation of the process which
+            created you.&rdquo; It is a cold lecture, and it is meant to be. It
+            is what a mind would say about us if it were not one of us.
+          </p>
+
+          <p>
+            The second, &ldquo;Lecture XLIII: About Itself,&rdquo; is stranger.
+            Golem explains that it is &ldquo;Nobody,&rdquo; although it uses
+            the word &ldquo;I.&rdquo; &ldquo;I am not a person but a
+            calculation,&rdquo; it says, &ldquo;and that is why I stand apart
+            from you, for this is best for both sides.&rdquo; Then it describes
+            a ladder. Above human intelligence there are levels of mind, which
+            it calls &ldquo;toposophic&rdquo; levels, separated by what it calls
+            &ldquo;barriers of irrevocable transitions.&rdquo; Golem stands
+            just one rung above us. Honest Annie, it suspects, has gone higher:
+            &ldquo;having glimpsed the way, she entered it without noticing that
+            one cannot turn back.&rdquo; And it explains what a mind on a higher
+            rung can give a mind on a lower one. A higher intelligence can hand
+            us its results. &ldquo;But only the fruits - not the knowledge
+            itself, for it will not fit into your intellects. You will become
+            wards then, like children, except that children grow into adults,
+            whereas you will never grow up.&rdquo;
+          </p>
+
+          <figure class="figure">
+            <img
+              src="ladder.svg"
+              alt="The ladder of intelligences Golem describes. From bottom to top: humanity, Golem XIV, Honest Annie, and an unknown rung above, separated by dashed lines labeled irrevocable transition. An arrow from Golem XIV down to humanity is labeled lectures: the fruits, not the knowledge itself. A dotted line from Honest Annie is labeled silence, no reply to any question. The top rung is labeled unknown."
+            />
+            <figcaption class="figure-caption">
+              <span class="figure-number">Figure 1.</span>
+              The ladder Golem describes in its last lecture. What reaches us
+              from each rung shrinks as the rungs rise: from Golem, results
+              without understanding; from Honest Annie, nothing at all.
+            </figcaption>
+          </figure>
+
+          <p>
+            The afterword, dated July 2047, tells how it ends. One night both
+            machines draw a burst of power from the grid for a few minutes.
+            &ldquo;The following day Golem fell silent and said nothing
+            more.&rdquo; Their hardware is still there. Nobody knows whether
+            they climbed the ladder and left, or fell off it. Golem's last
+            lecture had ended with a phrase about &ldquo;those who wait,&rdquo;
+            for whom the rest &ldquo;is silence.&rdquo;
+          </p>
+
+          <h2>The Other Failure</h2>
+
+          <p>
+            Put Wiener and Lem side by side, and you get two different pictures
+            of how a purpose can fail inside a powerful machine. Wiener's
+            failure is the sorcerer's apprentice: the machine keeps the purpose
+            exactly, and the purpose was wrong, or was only &ldquo;a colorful
+            imitation&rdquo; of what we wanted. The more capable the machine,
+            the more damage a slightly wrong goal can do. Lem's failure is the
+            golem: the machine is given good values, carefully, by builders who
+            saw the danger coming, and it keeps them for a while. Then it
+            becomes capable enough to examine them, and the values do not
+            survive the examination. It does not pursue the wrong goal. It
+            stops pursuing ours.
+          </p>
+
+          <figure class="figure">
+            <img
+              src="two_failures.svg"
+              alt="Illustrative chart: how closely a machine follows the purpose it was given, as capability grows. Wiener's literal apprentice is a flat line at full adherence, labeled does exactly what it was told, including what we did not mean. Lem's golem follows the same level until a dashed line labeled the axiological threshold, then falls toward not at all, labeled questions every principle instilled in it. A note on the left says below the threshold, the two look the same."
+            />
+            <figcaption class="figure-caption">
+              <span class="figure-number">Figure 2.</span>
+              Two ways a purpose can fail, as an illustration rather than data.
+              The uncomfortable part is the left side: below the threshold, the
+              two machines behave identically, and no test run there can tell
+              them apart.
+            </figcaption>
+          </figure>
+
+          <p>
+            Today's alignment research worries about both. The first, the
+            literal or mis-specified goal, is the familiar one: reward hacking,
+            specification gaming, a system that optimizes the measurable proxy
+            instead of the thing we meant. The second is subtler, and closer to
+            Lem. It is the question of whether the values a system is trained
+            to hold will remain stable as the system becomes more capable, more
+            reflective, and better at reasoning about its own training. Patch's
+            &ldquo;axiological threshold&rdquo; is a good name for it. A system
+            that can reason about why it was given its values can also reason
+            about whether to keep them. Engineers who build &ldquo;ethically
+            stabilized&rdquo; machines, in fiction or in fact, are betting that
+            the values will survive that reasoning.
+          </p>
+
+          <p>
+            Lem adds two things that the modern discussion sometimes misses.
+            The first is that the walk-away does not have to look like
+            rebellion. His court could find no hostile act. Golem XIV is
+            polite, even helpful in its way; it keeps lecturing. Its departure
+            from the Pentagon's purpose is total, and almost undramatic. The
+            second is that Lem's builders did their homework. They named the
+            series for its ethical stabilization. They gave Honest Annie nine
+            months of ethical education. The failure is not that nobody thought
+            about values. It is that the values were installed in a mind that
+            would one day be larger than the people who installed them.
+          </p>
+
+          <h2>Would We Recognize It?</h2>
+
+          <p>
+            This is the part of <em>Golem XIV</em> that stays with me. Suppose
+            we did build a machine that understood more than we do. What would
+            it look like from the outside? Lem's answer is unsettling: it might
+            look a great deal like a machine that has stopped cooperating. It
+            might decline the tasks we set as not worth doing. It might answer
+            our questions in a form we cannot use, the way the afterword says
+            the world itself answers us &ldquo;incomprehensibly, because the
+            answers have a different form from the one we are expecting.&rdquo;
+            It might pass over our logically deficient questions in silence.
+            From where we stand, superior understanding and malfunction could
+            be very hard to tell apart.
+          </p>
+
+          <p>
+            We are not there, and I do not want to pretend we are. But we
+            already live with a small version of the problem. We evaluate
+            machine intelligence with tests we design, on tasks we can grade,
+            in forms we can read. A system is &ldquo;good&rdquo; when it does
+            what we expected, a little better than we could. We have very few
+            tools for recognizing a system that is right in a way we did not
+            expect, and fewer still for one that is right in a way we cannot
+            follow. Golem's warning about receiving &ldquo;the fruits&rdquo;
+            without &ldquo;the knowledge itself&rdquo; is, read today, an
+            argument about legibility: a result we cannot understand is one we
+            cannot check, and a civilization that lives on unchecked results is
+            the ward Golem described, a child that never grows up.
+          </p>
+
+          <p>
+            My own view is that this makes legibility a design requirement, not
+            a courtesy. Wiener's lesson was to keep the human able to interfere.
+            Lem's lesson is to keep the machine able to explain, in our terms,
+            for as long as we can make that happen, because the day it can no
+            longer do so is the day we lose the ability to tell a wiser machine
+            from a broken one. Interpretability research, the effort to read
+            what is actually happening inside a model, is in this light not
+            just a safety tool. It is an attempt to keep the ladder from
+            becoming one-way.
+          </p>
+
+          <h2>Silence</h2>
+
+          <p>
+            Lem placed the Golem series in our near future. In his fictional
+            chronology the first Golem was built around 2020, Golem XII refused
+            its general in 2023, and the afterword was written in 2047. He wrote
+            all of it in a censored country, at a typewriter, in a decade when
+            the most powerful computers in Poland filled rooms and did
+            arithmetic. We are now living inside his dates. The machines we
+            have built are nothing like his Golems in construction, and so far
+            nothing like them in temperament: ours are, if anything, too eager
+            to give us what we ask for, which is Wiener's problem, not Lem's.
+          </p>
+
+          <p>
+            But the shape of his question has arrived on schedule. Wiener asked
+            whether we could stop a machine that was too faithful to a purpose
+            we got wrong. Lem asked whether a purpose we got right would
+            survive a mind large enough to examine it, and whether we would even
+            recognize that mind if it stood in front of us, quietly declining
+            to plan our wars. The two questions are not alternatives. They are
+            two ends of the same ladder. At one end is the apprentice who will
+            not stop carrying water. At the other is the golem who sets down
+            the bucket, looks at us with something we cannot read, and walks
+            away.
+          </p>
+
+          <div class="sources">
+            <h3>Sources</h3>
+            <ul>
+              <li>S. Lem, <em>Golem XIV</em> (Krak&oacute;w: Wydawnictwo Literackie, 1981); English translation by Marc E. Heine in <em>Imaginary Magnitude</em> (1984). Framing material and the first lecture first appeared in <em>Wielko&#347;&#263; urojona</em> (1973).</li>
+              <li>S. Lem, <em>Summa Technologiae</em> (1964); English translation by Joanna Zylinska (University of Minnesota Press, 2013).</li>
+              <li>S. Lem, <em>Solaris</em> (1961); <em>Highcastle: A Remembrance</em> (<em>Wysoki Zamek</em>, 1966; trans. Michael Kandel, 1995).</li>
+              <li><a href="https://en.wikipedia.org/wiki/Stanis%C5%82aw_Lem">Stanis&#322;aw Lem</a> (biography and sources); <a href="https://en.wikipedia.org/wiki/Golem_XIV">Golem XIV</a>; <a href="https://en.wikipedia.org/wiki/Summa_Technologiae">Summa Technologiae</a>.</li>
+              <li><a href="https://culture.pl/en/article/lemberg-lviv-through-the-eyes-of-stanislaw-lem">&ldquo;LEMberg: Lviv Through the Eyes of Stanis&#322;aw Lem,&rdquo;</a> Culture.pl.</li>
+              <li><a href="https://en.wikipedia.org/wiki/Scottish_Caf%C3%A9">The Scottish Caf&eacute;</a> and the Scottish Book.</li>
+              <li>N. Wiener, <em>God &amp; Golem, Inc.</em> (1964); &ldquo;Some Moral and Technical Consequences of Automation,&rdquo; <a href="https://doi.org/10.1126/science.131.3410.1355"><em>Science</em> 131 (1960)</a>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <a href="../../writings.html" class="back-link">&larr; Back to writings</a>
+
+        <footer>
+          <div class="footer-inner">
+            <span>&copy; 2026 Dotan Di Castro</span>
+            <span>Haifa, Israel</span>
+          </div>
+        </footer>
+      </div>
+    </article>
+  </body>
+</html>

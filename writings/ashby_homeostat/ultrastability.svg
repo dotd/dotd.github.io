@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" role="img" aria-label="Ultrastability: two feedback loops. A fast loop connects the environment and the reacting part of the machine, as in any feedback system. A slow loop watches an essential variable; only when it leaves its safe range does a step mechanism, the uniselector, jump to a new random setting of the reacting part's parameters. The search stops when a setting is found that keeps the essential variable inside its range.">
+  <style>
+    text { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .title { font-size: 23px; font-weight: 700; fill: #1a1a1a; }
+    .sub { font-size: 13px; fill: #555; }
+    .box { fill: #f0eeea; stroke: #5a4a30; stroke-width: 1.5; }
+    .lbl { font-size: 15px; font-weight: 700; fill: #1a1a1a; }
+    .m { font-size: 12px; fill: #5a4a30; }
+    .note { font-size: 12px; fill: #555; }
+    .loop { font-size: 12px; font-weight: 600; fill: #5a4a30; }
+    .arrow { stroke: #1a1a1a; stroke-width: 1.6; fill: none; marker-end: url(#ah); }
+    .arrow2 { stroke: #a89878; stroke-width: 1.6; fill: none; stroke-dasharray: 5 4; marker-end: url(#ahd); }
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/></marker>
+    <marker id="ahd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a89878"/></marker>
+  </defs>
+  <text class="title" x="18" y="34">Two Loops, One Survival Rule</text>
+  <text class="sub" x="18" y="58">Ashby's ultrastable system: ordinary feedback inside, a random step mechanism outside.</text>
+  <rect class="box" x="30" y="110" width="250" height="100" rx="6"/>
+  <text class="lbl" x="155" y="138" text-anchor="middle">Environment</text>
+  <text class="m" x="155" y="164" text-anchor="middle">the disturbances,</text>
+  <text class="m" x="155" y="182" text-anchor="middle">the hot coal, the reversed wire</text>
+  <rect class="box" x="620" y="110" width="250" height="100" rx="6"/>
+  <text class="lbl" x="745" y="138" text-anchor="middle">Reacting part</text>
+  <text class="m" x="745" y="164" text-anchor="middle">the wiring between the units:</text>
+  <text class="m" x="745" y="182" text-anchor="middle">who pushes whom, how hard</text>
+  <path class="arrow" d="M280,140 L618,140"/>
+  <path class="arrow" d="M620,184 L282,184"/>
+  <text class="loop" x="450" y="104" text-anchor="middle">Loop 1: ordinary feedback, fast and continuous</text>
+  <text class="note" x="450" y="132" text-anchor="middle">senses</text>
+  <text class="note" x="450" y="202" text-anchor="middle">acts</text>
+  <rect class="box" x="30" y="300" width="250" height="110" rx="6"/>
+  <text class="lbl" x="155" y="326" text-anchor="middle">Essential variable</text>
+  <text class="m" x="155" y="346" text-anchor="middle">must stay inside its range</text>
+  <rect class="box" x="60" y="366" width="190" height="14" rx="6" style="fill:#fafaf8"/>
+  <rect class="box" x="105" y="366" width="100" height="14" rx="6" style="fill:#d9d2c3;stroke:none"/>
+  <text class="note" x="155" y="400" text-anchor="middle">safe range</text>
+  <path d="M144,360 L156,360 L150,368 z" fill="#5a4a30"/>
+  <rect class="box" x="620" y="300" width="250" height="110" rx="6"/>
+  <text class="lbl" x="745" y="326" text-anchor="middle">Step mechanism</text>
+  <text class="m" x="745" y="350" text-anchor="middle">the uniselector: 25 positions,</text>
+  <text class="m" x="745" y="368" text-anchor="middle">values from a random-number table</text>
+  <path class="arrow" d="M155,210 L155,298"/>
+  <path class="arrow2" d="M280,355 L618,355"/>
+  <path class="arrow2" d="M745,300 L745,212"/>
+  <text class="loop" x="450" y="288" text-anchor="middle">Loop 2: acts only when the essential variable leaves its range</text>
+  <text class="note" x="450" y="373" text-anchor="middle">out of range?</text>
+  <text class="note" x="758" y="252">jump to a new</text>
+  <text class="note" x="758" y="268">random setting</text>
+  <text class="note" x="18" y="450">Four units with 25 positions each give 390,625 possible wirings. The machine tries them until one keeps it alive.</text>
+</svg>

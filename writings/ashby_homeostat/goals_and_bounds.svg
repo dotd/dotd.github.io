@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" role="img" aria-label="Two ways to give a machine something to do. Left: an objective to maximize; the curve keeps rising and the best state is always further out, at the edge. Right: a range to stay inside; the path wanders freely within a band, and the machine changes itself only when it touches the edge.">
+  <style>
+    text { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .title { font-size: 23px; font-weight: 700; fill: #1a1a1a; }
+    .sub { font-size: 13px; fill: #555; }
+    .box { fill: #f0eeea; stroke: #5a4a30; stroke-width: 1.5; }
+    .lbl { font-size: 15px; font-weight: 700; fill: #1a1a1a; }
+    .m { font-size: 12px; fill: #5a4a30; }
+    .note { font-size: 12px; fill: #555; }
+    .loop { font-size: 12px; font-weight: 600; fill: #5a4a30; }
+    .arrow { stroke: #1a1a1a; stroke-width: 1.6; fill: none; marker-end: url(#ah); }
+    .arrow2 { stroke: #a89878; stroke-width: 1.6; fill: none; stroke-dasharray: 5 4; marker-end: url(#ahd); }
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/></marker>
+    <marker id="ahd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a89878"/></marker>
+  </defs>
+  <text class="title" x="18" y="34">An Objective to Push, or a Range to Keep</text>
+  <text class="sub" x="18" y="58">Two ways of telling a machine what matters.</text>
+  <text class="lbl" x="40" y="100">Goal-driven</text>
+  <text class="note" x="40" y="120">maximize a number</text>
+  <path class="arrow" d="M60,330 L60,140"/>
+  <path class="arrow" d="M60,330 L410,330"/>
+  <path d="M70,320 C200,312 300,260 392,150" stroke="#5a4a30" stroke-width="2.5" fill="none" marker-end="url(#ah)"/>
+  <text class="note" x="70" y="152">more of the objective</text>
+  <text class="note" x="410" y="350" text-anchor="end">effort, time, resources</text>
+  <text class="note" x="40" y="388">The best state is always further out.</text>
+  <text class="note" x="40" y="406">Nothing inside says: enough.</text>
+  <line x1="450" y1="90" x2="450" y2="410" stroke="#e0ddd8" stroke-width="1.5"/>
+  <text class="lbl" x="490" y="100">Bounds-driven</text>
+  <text class="note" x="490" y="120">keep essential variables in range</text>
+  <rect class="box" x="490" y="175" width="380" height="110" rx="6" style="stroke:none"/>
+  <path d="M490,175 L870,175" stroke="#a89878" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>
+  <path d="M490,285 L870,285" stroke="#a89878" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>
+  <text class="note" x="870" y="168" text-anchor="end">upper bound</text>
+  <text class="note" x="870" y="302" text-anchor="end">lower bound</text>
+  <path d="M500,230 C530,205 560,250 590,226 S650,196 680,238 S730,286 748,283" stroke="#5a4a30" stroke-width="2.5" fill="none"/>
+  <path d="M748,283 L760,226 C790,214 820,236 860,222" stroke="#5a4a30" stroke-width="2.5" fill="none"/>
+  <circle cx="748" cy="283" r="6" fill="#a89878"/>
+  <text class="note" x="600" y="322">edge reached: step change</text>
+  <text class="note" x="490" y="388">Every state inside the band is good enough.</text>
+  <text class="note" x="490" y="406">The machine changes itself only at the edge.</text>
+</svg>

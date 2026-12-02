@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" role="img" aria-label="The ladder of intelligences Golem describes. From bottom to top: humanity, Golem XIV, Honest Annie, and an unknown rung above. Between each rung is a barrier of irrevocable transition. Golem XIV sends lectures down to humanity, the fruits but not the knowledge. Honest Annie sends nothing: silence. Above her, nothing is known.">
+  <style>
+    text { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .title { font-size: 23px; font-weight: 700; fill: #1a1a1a; }
+    .sub { font-size: 13px; fill: #555; }
+    .lbl { font-size: 15px; font-weight: 700; fill: #1a1a1a; }
+    .lblw { font-size: 15px; font-weight: 700; fill: #fff; }
+    .small { font-size: 12px; fill: #555; }
+    .m { font-size: 12px; fill: #5a4a30; }
+    .a { font-size: 12px; fill: #8f7f58; font-style: italic; }
+    .arrow { stroke: #1a1a1a; stroke-width: 1.5; fill: none; marker-end: url(#ah); }
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/></marker>
+  </defs>
+
+  <text class="title" x="18" y="34">The Ladder Golem Described</text>
+  <text class="sub" x="18" y="58">Lem&#8217;s &#8220;toposophic&#8221; ladder of intelligences, and what passes between the rungs.</text>
+
+  <!-- rungs -->
+  <rect x="330" y="92" width="240" height="50" rx="6" fill="#fafaf8" stroke="#5a4a30" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text class="lbl" x="450" y="122" text-anchor="middle" style="fill:#8f7f58">?</text>
+
+  <rect x="330" y="182" width="240" height="50" rx="6" fill="#f0eeea" stroke="#5a4a30" stroke-width="1.5"/>
+  <text class="lbl" x="450" y="212" text-anchor="middle">Honest Annie</text>
+
+  <rect x="330" y="272" width="240" height="50" rx="6" fill="#f0eeea" stroke="#5a4a30" stroke-width="1.5"/>
+  <text class="lbl" x="450" y="302" text-anchor="middle">Golem XIV</text>
+
+  <rect x="330" y="362" width="240" height="50" rx="6" fill="#5a4a30"/>
+  <text class="lblw" x="450" y="392" text-anchor="middle">Humanity</text>
+
+  <!-- barriers -->
+  <line x1="300" y1="162" x2="600" y2="162" stroke="#a89878" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <line x1="300" y1="252" x2="600" y2="252" stroke="#a89878" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <line x1="300" y1="342" x2="600" y2="342" stroke="#a89878" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text class="small" x="612" y="166">irrevocable transition</text>
+  <text class="small" x="612" y="256">irrevocable transition</text>
+  <text class="small" x="612" y="346">irrevocable transition</text>
+
+  <!-- what reaches down -->
+  <text class="small" x="18" y="100" style="font-weight:600">What reaches us</text>
+  <path class="arrow" d="M330,297 L250,297 L250,385 L326,385"/>
+  <text class="m" x="40" y="330">lectures:</text>
+  <text class="m" x="40" y="346">&#8220;the fruits - not</text>
+  <text class="m" x="40" y="362">the knowledge itself&#8221;</text>
+
+  <path d="M330,207 L200,207" stroke="#a89878" stroke-width="1.5" stroke-dasharray="2 4" fill="none"/>
+  <text class="a" x="40" y="204">silence:</text>
+  <text class="a" x="40" y="220">no reply to any question</text>
+
+  <text class="a" x="40" y="121">unknown</text>
+</svg>

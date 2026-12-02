@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" role="img" aria-label="שתי לולאות חניכה. למעלה, החניכה האנושית: מנתח בכיר מדגים; שוליה צופה ומתרגל תחת פיקוח; המנתח מתקן; הלולאה חוזרת שנים, והידע עובר בלי שנוסח. למטה, החניכה של המכונה: מנתח מדגים על רובוט, והתנועות והווידאו מוקלטים; מדיניות נלמדת מאומנת על ההקלטות; הרובוט מנסה את המשימה; המנתח מאשר או מתקן, והתיקונים הופכים לנתונים חדשים. הידע עובר, ועדיין לעולם אינו מנוסח.">
+  <style>
+    text { font-family: 'Noto Sans Hebrew', 'Inter', -apple-system, sans-serif; }
+    .title { font-size: 23px; font-weight: 700; fill: #1a1a1a; direction: rtl; }
+    .sub { font-size: 13px; fill: #555; direction: rtl; }
+    .row { font-size: 12px; font-weight: 600; fill: #555; direction: rtl; }
+    .box { fill: #f0eeea; stroke: #5a4a30; stroke-width: 1.5; }
+    .hum { fill: #5a4a30; }
+    .lbl { font-size: 13px; font-weight: 600; fill: #1a1a1a; direction: rtl; }
+    .lblw { font-size: 13px; font-weight: 600; fill: #fff; direction: rtl; }
+    .note { font-size: 12px; fill: #555; direction: rtl; }
+    .arrow { stroke: #1a1a1a; stroke-width: 1.5; fill: none; marker-end: url(#ah); }
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/></marker>
+  </defs>
+
+  <text class="title" x="882" y="34" text-anchor="start">שתי חניכות</text>
+  <text class="sub" x="882" y="58" text-anchor="start">בשתיהן הידע עובר בדוגמה. באף אחת מהן הוא אינו נכתב.</text>
+
+  <text class="row" x="882" y="98" text-anchor="start">מאדם לאדם</text>
+  <rect class="hum" x="722" y="112" width="160" height="56" rx="6"/>
+  <text class="lblw" x="802" y="145" text-anchor="middle">מנתח בכיר</text>
+  <rect class="box" x="450" y="112" width="160" height="56" rx="6"/>
+  <text class="lbl" x="530" y="145" text-anchor="middle">שוליה</text>
+  <rect class="box" x="148" y="112" width="190" height="56" rx="6"/>
+  <text class="lbl" x="243" y="145" text-anchor="middle">תרגול מפוקח</text>
+  <path class="arrow" d="M722,140 L612,140"/>
+  <text class="note" x="667" y="132" text-anchor="middle">מדגים</text>
+  <path class="arrow" d="M450,140 L340,140"/>
+  <text class="note" x="395" y="132" text-anchor="middle">מנסה</text>
+  <path class="arrow" d="M243,168 L243,198 L802,198 L802,170"/>
+  <text class="note" x="523" y="216" text-anchor="middle">מתקן, והלולאה חוזרת שנים</text>
+
+  <text class="row" x="882" y="272" text-anchor="start">מאדם למכונה</text>
+  <rect class="hum" x="722" y="286" width="160" height="56" rx="6"/>
+  <text class="lblw" x="802" y="319" text-anchor="middle">מנתח</text>
+  <rect class="box" x="514" y="286" width="150" height="56" rx="6"/>
+  <text class="lbl" x="589" y="310" text-anchor="middle">הדגמות</text>
+  <text class="lbl" x="589" y="328" text-anchor="middle">מוקלטות</text>
+  <rect class="box" x="306" y="286" width="150" height="56" rx="6"/>
+  <text class="lbl" x="381" y="319" text-anchor="middle">מדיניות נלמדת</text>
+  <rect class="box" x="98" y="286" width="150" height="56" rx="6"/>
+  <text class="lbl" x="173" y="319" text-anchor="middle">הרובוט מנסה</text>
+  <path class="arrow" d="M722,314 L666,314"/>
+  <path class="arrow" d="M514,314 L458,314"/>
+  <text class="note" x="486" y="304" text-anchor="middle" style="font-size:11px">מאמנות</text>
+  <path class="arrow" d="M306,314 L250,314"/>
+  <path class="arrow" d="M173,342 L173,372 L802,372 L802,344"/>
+  <text class="note" x="488" y="390" text-anchor="middle">מאשר או מתקן; התיקונים הופכים לנתונים חדשים</text>
+
+  <text class="note" x="882" y="440" text-anchor="start">מתחת לקו המים בשתי השורות: השוליה אינו יכול לנסח במלואו את מה שלמד, וגם המדיניות לא.</text>
+</svg>

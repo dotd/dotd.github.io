@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Machine That Wanted Nothing - Dotan Di Castro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --color-bg: #fafaf8;
+        --color-text: #1a1a1a;
+        --color-text-secondary: #555;
+        --color-accent: #2a2a2a;
+        --color-border: #e0ddd8;
+        --color-tag-bg: #f0eeea;
+        --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-serif: "Newsreader", Georgia, serif;
+      }
+
+      html {
+        font-size: 16px;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: var(--font-sans);
+        background: var(--color-bg);
+        color: var(--color-text);
+        line-height: 1.8;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: var(--color-text);
+        text-decoration-color: var(--color-border);
+        text-underline-offset: 3px;
+        transition: text-decoration-color 0.2s;
+      }
+
+      a:hover {
+        text-decoration-color: var(--color-text);
+      }
+
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        background: rgba(250, 250, 248, 0.9);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--color-border);
+      }
+
+      .nav-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 1rem 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .nav-logo {
+        font-weight: 700;
+        font-size: 1.1rem;
+        text-decoration: none;
+        letter-spacing: -0.02em;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+      }
+
+      .nav-links a {
+        font-size: 0.9rem;
+        font-weight: 500;
+        text-decoration: none;
+        color: var(--color-text-secondary);
+        transition: color 0.2s;
+      }
+
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: var(--color-text);
+      }
+
+      .container {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+
+      .article-header {
+        padding: 8rem 0 2rem;
+      }
+
+      .article-eyebrow {
+        font-family: var(--font-sans);
+        font-size: 0.78rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--color-text-secondary);
+        margin-bottom: 1.2rem;
+      }
+
+      .article-header h1 {
+        font-family: var(--font-serif);
+        font-size: clamp(2rem, 4.5vw, 3rem);
+        font-weight: 500;
+        line-height: 1.2;
+        letter-spacing: -0.015em;
+      }
+
+      .article-deck {
+        margin-top: 1.2rem;
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-size: 1.2rem;
+        line-height: 1.5;
+        color: var(--color-text-secondary);
+        max-width: 36rem;
+      }
+
+      .article-meta {
+        margin-top: 1.8rem;
+        font-size: 0.85rem;
+        color: var(--color-text-secondary);
+        letter-spacing: 0.02em;
+      }
+
+      .lang-switch {
+        margin-top: 0.8rem;
+        font-size: 0.85rem;
+        color: var(--color-text-secondary);
+      }
+
+      .lang-switch a {
+        text-decoration: none;
+        border-bottom: 1px solid var(--color-border);
+        padding-bottom: 1px;
+      }
+
+      .divider {
+        width: 100%;
+        height: 1px;
+        background: var(--color-border);
+        margin: 2.5rem 0;
+      }
+
+      .hero {
+        margin: 0 0 2.5rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .hero img {
+        max-width: 600px;
+        width: 100%;
+        height: auto;
+        display: block;
+        box-shadow: 0 6px 28px rgba(0, 0, 0, 0.12);
+      }
+
+      .hero-caption {
+        font-family: var(--font-sans);
+        font-size: 0.82rem;
+        color: var(--color-text-secondary);
+        text-align: center;
+        margin-top: 1rem;
+        max-width: 32rem;
+        line-height: 1.55;
+        font-style: italic;
+      }
+
+      .article-body p {
+        margin-bottom: 1.4rem;
+        font-family: var(--font-serif);
+        font-size: 1.18rem;
+        line-height: 1.75;
+        color: #232323;
+      }
+
+      .article-body h2 {
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-weight: 500;
+        font-size: 1.4rem;
+        line-height: 1.3;
+        margin-top: 2.6rem;
+        margin-bottom: 0.4rem;
+        color: var(--color-text);
+        letter-spacing: -0.005em;
+      }
+
+      .figure {
+        margin: 2.5rem 0 2rem;
+      }
+
+      .figure img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .figure-caption {
+        font-family: var(--font-sans);
+        font-size: 0.85rem;
+        color: var(--color-text-secondary);
+        text-align: center;
+        margin-top: 0.9rem;
+        font-style: italic;
+        line-height: 1.5;
+        max-width: 32rem;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .figure-number {
+        font-style: normal;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        color: var(--color-text);
+        margin-right: 0.25rem;
+      }
+
+      .article-body p:first-of-type::first-letter {
+        font-family: var(--font-serif);
+        font-weight: 600;
+        float: left;
+        font-size: 4.2rem;
+        line-height: 0.9;
+        padding-top: 0.4rem;
+        padding-right: 0.65rem;
+        padding-bottom: 0;
+        color: var(--color-text);
+      }
+
+      .article-body em {
+        font-style: italic;
+      }
+
+      .article-body a {
+        text-decoration: underline;
+        text-decoration-color: #c4bdb1;
+        text-underline-offset: 3px;
+      }
+
+      .article-body a:hover {
+        text-decoration-color: var(--color-text);
+      }
+
+      .back-link {
+        display: inline-block;
+        margin-top: 2rem;
+        font-size: 0.9rem;
+        color: var(--color-text-secondary);
+        text-decoration: none;
+      }
+
+      .back-link:hover {
+        color: var(--color-text);
+      }
+
+      footer {
+        margin-top: 4rem;
+        padding: 3rem 0;
+        border-top: 1px solid var(--color-border);
+      }
+
+      .footer-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.85rem;
+        color: var(--color-text-secondary);
+      }
+
+      @media (max-width: 768px) {
+        .nav-links {
+          gap: 1.2rem;
+        }
+
+        .article-body p {
+          font-size: 1.08rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .nav-links {
+          gap: 0.8rem;
+          font-size: 0.85rem;
+        }
+      }
+
+      .article-body blockquote {
+        margin: 0.4rem 0 1.8rem;
+        padding: 0.2rem 0 0.2rem 1.4rem;
+        border-left: 2px solid #c4bdb1;
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-size: 1.15rem;
+        line-height: 1.7;
+        color: #3a3a3a;
+      }
+
+      .sources {
+        margin-top: 3rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--color-border);
+      }
+
+      .sources h3 {
+        font-family: var(--font-sans);
+        font-size: 0.78rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--color-text-secondary);
+        margin-bottom: 0.8rem;
+      }
+
+      .sources ul {
+        list-style: none;
+      }
+
+      .sources li {
+        font-family: var(--font-sans);
+        font-size: 0.85rem;
+        line-height: 1.55;
+        color: var(--color-text-secondary);
+        margin-bottom: 0.5rem;
+      }
+
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="nav-inner">
+        <a href="../../index.html" class="nav-logo">Dotan Di Castro</a>
+        <ul class="nav-links">
+          <li><a href="../../writings.html" class="active">Writings</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <article>
+      <header class="article-header">
+        <div class="container">
+          <div class="article-eyebrow">Essay &middot; Cybernetics &amp; Alignment</div>
+          <h1>The Machine That Wanted Nothing</h1>
+          <p class="article-deck">
+            In 1948 a psychiatrist built a machine with no goal except to stay
+            within limits, and it learned by rewiring itself at random. On W.
+            Ross Ashby's homeostat, the law of requisite variety, and what they
+            say about overseeing AI.
+          </p>
+          <div class="article-meta">By Dotan Di Castro</div>
+          <div class="lang-switch">
+            <a href="machine_that_wanted_nothing_he.html" lang="he" dir="rtl">גרסה עברית</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="container">
+        <div class="divider"></div>
+
+        <div class="article-body">
+          <p>
+            On the evening of March 16, 1948, in a laboratory at Barnwood House,
+            a private psychiatric hospital near Gloucester, a doctor named
+            <a href="https://en.wikipedia.org/wiki/W._Ross_Ashby">W. Ross Ashby</a>
+            switched on a machine he had been building for weeks, and it worked.
+            That night he wrote in his journal: &ldquo;Triumph! The machine of p
+            2432 the &lsquo;automatic homeostat&rsquo; was completed today after
+            some wrong wirings, a burn-out due to shorting, delay for fitting
+            fuses everywhere &amp; finally an actual working this evening. After
+            all the trouble, it works.&rdquo; On the bench stood four boxes made
+            from surplus Royal Air Force bomb-control units. On top of each a
+            small magnet swung on a pivot, dipping a vane into a trough of water.
+            The boxes were wired to one another, so that each magnet pushed on
+            all the others. If you knocked one magnet out of place, the whole
+            arrangement shivered and then, after a while, settled back.
+          </p>
+
+          <p>
+            That does not sound like much. A thermostat settles back too. What
+            made Ashby's machine strange, and what made newspapers and
+            scientists argue about it, was <em>how</em> it settled. Nobody had
+            told it what to do. When the disturbance was too much for its
+            current wiring, it did not compute a correction. It rewired itself
+            at random, tried the new arrangement, and kept trying until it
+            found one that held. It had no goal except to stay within limits.
+            In my last essay I wrote about
+            <a href="../wiener_cybernetics/the_steersman_who_feared.html">Norbert Wiener</a>,
+            who feared machines that pursue a purpose too literally. Ashby built
+            a machine with almost no purpose at all, and Wiener thought it was
+            one of the most important ideas of his time. As with the other
+            pieces in this series, what follows is my own reading, not the work
+            of a historian of science.
+          </p>
+
+          <h2>The Psychiatrist Who Kept a Journal</h2>
+
+          <p>
+            Ashby was born in London on September 6, 1903. He studied at Sidney
+            Sussex College, Cambridge, trained in medicine at St.
+            Bartholomew's Hospital, and became a psychiatrist, working for the
+            London County Council from 1930 and then for eleven years as a
+            research pathologist at St Andrew's Hospital in Northampton. From
+            1945 to 1947 he served in India as a major in the Royal Army Medical
+            Corps. In 1947 he became Director of Research at Barnwood House. He
+            was, on the face of it, a hospital doctor with a laboratory.
+          </p>
+
+          <p>
+            Underneath, he had been pursuing a private obsession for twenty
+            years. In May 1928, as a medical student, he began a journal of
+            ideas, and he kept it until the year he died: twenty-five volumes,
+            7,189 pages, now held by the British Library and readable online.
+            The question that runs through it is simple to state. A brain is a
+            physical machine, made of cells that obey physics and chemistry. Yet
+            animals learn. They adapt to situations their genes could not have
+            anticipated. How can a machine, with no ghost inside, come to behave
+            better than it was built to? By 1941 he had written a 197-page
+            handwritten monograph on the subject, &ldquo;The Origin of
+            Adaptation.&rdquo; He treated all of this as a hobby, and when it
+            finally turned into a book he found the attention unwelcome. &ldquo;My
+            fear is now that I may become conspicuous,&rdquo; he wrote, &ldquo;for
+            a book of mine is in the press.&rdquo; He found writing so hard that,
+            before starting that book, he took correspondence courses in
+            &ldquo;Effective English and Personal Efficiency.&rdquo;
+          </p>
+
+          <h2>The Kitten and the Fire</h2>
+
+          <p>
+            The book was <em>Design for a Brain</em>, finished in December 1950
+            and published in 1952. It opens with a problem chosen to be
+            ordinary. &ldquo;When a kitten first approaches a fire its reactions
+            are unpredictable and usually inappropriate. It may walk almost into
+            the fire, or it may spit at it, or may dab at it with a paw, or try
+            to sniff at it, or crouch and &lsquo;stalk&rsquo; it.&rdquo; The
+            adult cat, by contrast, sits at a comfortable distance. Something
+            has changed in the kitten's nervous system, and the change was for
+            the better. What kind of mechanism does that, without anyone
+            telling it what &ldquo;better&rdquo; means?
+          </p>
+
+          <p>
+            Ashby's answer began with what he called the <em>essential
+            variables</em>: body temperature, oxygen in the blood, the integrity
+            of tissue, the handful of quantities that must stay within limits
+            if the animal is to stay alive. The kitten does not know, in
+            advance, which of its actions will push those variables out of
+            range. A bird on a strange island does not know whether a strange
+            berry is poisonous. So, Ashby argued, the organism has no choice but
+            to act, see what happens to its essential variables, and change its
+            behaviour when they go wrong. &ldquo;In other words, it must proceed
+            by trial and error.&rdquo; Psychologists sometimes treated trial
+            and error, he noted, as the crude, inferior way to learn. Ashby turned
+            that around. When an organism has to adapt to an environment whose
+            effects it cannot know beforehand, trial and error is not a second
+            best. It is the only method there is.
+          </p>
+
+          <h2>The Machine</h2>
+
+          <p>
+            The homeostat was that argument in hardware. Each of the four units
+            produced an output current that depended on the position of its
+            magnet, and each magnet was driven by the currents from all four
+            units. Before each input reached its coil it passed through a
+            switch that set its polarity and a potentiometer that set its
+            strength. Those settings were the machine's &ldquo;wiring&rdquo;:
+            who pushes whom, in which direction, how hard. With some settings
+            the four magnets steadied each other. With others they ran away.
+          </p>
+
+          <p>
+            The clever part was the second loop. Each unit's settings could be
+            supplied not by hand but by a uniselector, a stepping switch of the
+            kind used in telephone exchanges, carrying a set of components whose
+            values Ashby had taken from Fisher and Yates' table of random
+            numbers. &ldquo;Twenty-five positions on each of four uniselectors
+            (one to each unit) provide 390,625 combinations of
+            parameter-values.&rdquo; Each unit also had what Ashby called its
+            essential variable: a relay that closed when the output current went
+            beyond a set limit. When that happened, the uniselector stepped to
+            its next position, and the unit's wiring changed to a new, random
+            setting. If the new setting still let the magnets run away, the
+            relay closed again and the switch stepped again. When a setting
+            appeared that kept every magnet within bounds, the relays stayed
+            open and the stepping stopped. The machine had found a way to live.
+          </p>
+
+          <figure class="figure">
+            <img
+              src="ultrastability.svg"
+              alt="Diagram of ultrastability. Top: the environment and the reacting part of the machine joined by a fast feedback loop, with arrows labeled senses and acts. Bottom: the environment affects an essential variable, drawn as a gauge with a safe range; when it is out of range, a dashed arrow goes to the step mechanism, the uniselector with 25 positions and random values, which sends a dashed arrow up to the reacting part, labeled jump to a new random setting."
+            />
+            <figcaption class="figure-caption">
+              <span class="figure-number">Figure 1.</span>
+              Ashby's &ldquo;double feedback&rdquo;. The fast loop is ordinary
+              control. The slow loop does nothing at all until an essential
+              variable leaves its range; then it changes the machine itself, at
+              random, and keeps changing it until the first loop works.
+            </figcaption>
+          </figure>
+
+          <p>
+            Ashby called a system with this double loop <em>ultrastable</em>,
+            and he tested his machine the way a malicious experimenter might.
+            In one run described in the book, he reversed one of the switches
+            by hand, so that a connection that had been calming the system now
+            amplified every movement. The magnets ran away, the essential
+            variable crossed its limit, and the uniselector in that unit moved;
+            as it happened, its very first new position gave a stable
+            arrangement. The machine had not been told that a wire had been
+            reversed. It did not diagnose anything. It simply could not stay
+            where it was, and so it moved until it could. That is the kitten
+            and the fire, reduced to four magnets and a stepping switch.
+          </p>
+
+          <h2>The Closest Thing to a Synthetic Brain</h2>
+
+          <p>
+            The idea had attracted attention even before the machine existed.
+            In 1946, when Alan Turing heard what Ashby intended to build, he
+            wrote to suggest that Ashby simulate it on the ACE, the computer
+            Turing was designing, instead of building a special machine. Ashby
+            built it anyway. Once it worked, the publicity was out of all
+            proportion to four boxes on a bench. According to his daughter's
+            biography, the homeostat was featured more prominently on the front
+            page of <em>The Herald</em> than the announcement of the naming of
+            the infant Prince Charles. In January 1949 <em>Time</em> called it
+            &ldquo;the closest thing to a synthetic brain so far designed by
+            man.&rdquo;
+          </p>
+
+          <p>
+            Among scientists the reception was more mixed. Ashby was a founding
+            member of the Ratio Club, a small dining club of young British
+            physiologists, psychologists, mathematicians and engineers that met
+            from 1949 to 1958 to argue about cybernetics; Turing joined after
+            the first meeting, and Ashby demonstrated the homeostat there. In
+            January 1952 Warren McCulloch invited him to the ninth Macy
+            conference, held that March in New York, part of the American series
+            I described in the Wiener essay. The cognitive scientists Ezequiel
+            Di Paolo and Inman Harvey
+            describe the reception there as &ldquo;sceptical, as if they were
+            being confronted with a sleight of hand because learning and
+            adaptation seemed implausibly complex to be supported only by random
+            undirected mechanisms.&rdquo; The intuition the audience brought
+            with them, that adaptation must be directed by something, is the
+            intuition Ashby had spent twenty years trying to dissolve.
+          </p>
+
+          <p>
+            Wiener was not among the sceptics. In the 1954 edition of <em>The
+            Human Use of Human Beings</em> he wrote: &ldquo;I believe that
+            Ashby's brilliant idea of the unpurposeful random mechanism which
+            seeks for its own purpose through a process of learning is not only
+            one of the great philosophical contributions of the present day, but
+            will lead to highly useful technical developments in the task of
+            automatization. Not only can we build purpose into machines, but in
+            an overwhelming majority of cases a machine designed to avoid
+            certain pitfalls of breakdown will look for purposes which it can
+            fulfill.&rdquo;
+          </p>
+
+          <h2>The Machine That Wanted Nothing</h2>
+
+          <p>
+            That last sentence is the hinge of this essay. In the Wiener piece,
+            the danger lived at the left of the feedback loop, in the goal: a
+            machine that pursues the purpose put into it, faster than we can
+            stop it, may pursue &ldquo;a colorful imitation&rdquo; of what we
+            meant. The homeostat has no goal box at all. Nothing in it says
+            where the magnets should be, only where they must not go. It does
+            not maximize anything. It is not trying to get better; it is trying
+            not to break. And out of that negative specification, a kind of
+            purpose appears: the machine &ldquo;looks for&rdquo; a way of being
+            that its environment will tolerate. Wiener saw that this was a
+            second route to purposeful behaviour, different from the one he had
+            described in 1943. You can build purpose in, or you can build a
+            machine that avoids breakdown and let purpose emerge.
+          </p>
+
+          <p>
+            The difference matters more now than it did in 1952, because most
+            of what we build today is on the first route. A modern learning
+            system is usually trained to push a number up: reward, accuracy,
+            preference scores, engagement. A number to be maximized has no
+            built-in notion of &ldquo;enough.&rdquo; If more is always better,
+            the best state is always further out, at the edge of what the
+            system can reach, and the edges are exactly where the number stops
+            meaning what we intended. The field calls the failures reward
+            hacking and specification gaming. Ashby's machine is the opposite
+            design. Its essential variables have a range, and every state inside
+            the range is equally acceptable. It changes itself only when it
+            touches the boundary, and then only enough to get back inside.
+          </p>
+
+          <figure class="figure">
+            <img
+              src="goals_and_bounds.svg"
+              alt="Two panels. Left, goal-driven: a curve rising ever more steeply against effort, time and resources, with the note that the best state is always further out and nothing inside says enough. Right, bounds-driven: a shaded band between an upper and a lower bound, with a path wandering inside it; where the path touches the lower bound a dot marks a step change, after which it continues inside the band."
+            />
+            <figcaption class="figure-caption">
+              <span class="figure-number">Figure 2.</span>
+              Two ways of telling a machine what matters. A maximizer is always
+              pulled toward the edge. A homeostat is indifferent to everything
+              inside its range and acts only at the boundary.
+            </figcaption>
+          </figure>
+
+          <p>
+            I don't want to overstate this. A homeostat is not a recipe for a
+            safe AI system, and bounds do not specify themselves: someone still
+            has to decide which variables are essential and where their limits
+            lie, and that is the same hard problem as choosing a goal, in
+            different clothes. But the shape of the idea is worth keeping. In
+            the systems I know best, robots that act on the human body, safety
+            already looks more like Ashby than like an objective. A surgical
+            robot is not asked to maximize anything about the patient. It is
+            given a workspace it must not leave, forces it must not exceed, and
+            a supervisor who stops it at the boundary. I described those
+            mechanisms in
+            <a href="../autonomous_medical_robotics_safety/autonomous_medical_robotics_safety.html">Where We Are on Autonomous Medical-Robotics Safety</a>.
+            Read through Ashby, they are essential variables with ranges, and
+            the engineering question is what the system is allowed to do when
+            it reaches the edge.
+          </p>
+
+          <h2>Only Variety Can Destroy Variety</h2>
+
+          <p>
+            Ashby's second book, <em>An Introduction to Cybernetics</em> (1956),
+            gave the young field a textbook, and in it he stated the result he
+            is best known for. He called the number of distinguishable states a
+            system can take its <em>variety</em>. Picture regulation as a game:
+            disturbances arrive, a regulator responds, and the outcome is
+            whatever the combination produces. If the regulator can only make a
+            few distinct responses, it cannot keep the outcome steady against
+            many distinct disturbances; some of them will always get through.
+            Ashby called this the law of requisite variety: &ldquo;only variety
+            in R can force down the variety due to D; variety can destroy
+            variety.&rdquo; A regulator, in other words, must be at least as
+            varied as the trouble it is meant to absorb. Fourteen years later,
+            with Roger Conant, he added a companion result whose
+            title says it all: &ldquo;Every good regulator of a system must be a
+            model of that system.&rdquo;
+          </p>
+
+          <p>
+            These two statements read differently today. Put an AI system in
+            the place of the disturbance and a human overseer in the place of
+            the regulator. A model that writes code, answers questions, and acts
+            through tools can produce an enormous variety of behaviours, far
+            more than one person reviewing its outputs can distinguish, let
+            alone respond to case by case. Ashby's law says that this
+            arrangement cannot regulate the outcome, however conscientious the
+            reviewer. There are only two ways out, and both are visible in
+            current practice. You can increase the variety of the regulator:
+            give the human tools, automated monitors, and other models that
+            check the first one, which is roughly what the research area called
+            scalable oversight is trying to do. Or you can reduce the variety of
+            what is being regulated: narrow the action space, restrict the
+            tools, slow the system down at the critical moments. Every
+            sandbox, permission system and approval step is an attempt to bring
+            the variety of an AI system down to a level that its regulators can
+            match. And Conant and Ashby's theorem adds the uncomfortable rider:
+            to regulate the system well, you need a model of it. That is one
+            way to say why interpretability matters.
+          </p>
+
+          <h2>Ashby's Descendants</h2>
+
+          <p>
+            The homeostat's method, blind variation kept or discarded by a
+            single test of survival, looked primitive for most of the century
+            that followed. It is less clear that it was. Reinforcement learning,
+            the family of methods behind game-playing systems and much of modern
+            robot control, is trial and error with a score attached. In 2017 a
+            team at OpenAI showed that evolution strategies, which perturb a
+            policy's parameters at random and keep the perturbations that do
+            better, could compete with the standard reinforcement-learning
+            algorithms on benchmark control tasks and scale across more than a
+            thousand parallel workers. A year later, Horia Mania, Aurelia Guy and
+            Benjamin Recht showed that a very simple random search over linear
+            policies was competitive with far more elaborate methods on the
+            standard locomotion benchmarks. The homeostat, with its table of
+            random numbers, is not as far from these as it looks.
+          </p>
+
+          <p>
+            The closest modern relative is in robotics. In 2015 Antoine Cully,
+            Jeff Clune, Danesh Tarapore and Jean-Baptiste Mouret published
+            &ldquo;Robots that can adapt like animals&rdquo; in <em>Nature</em>.
+            Their six-legged robot, damaged by a broken leg, did not diagnose
+            the fault. It tried behaviours from a large repertoire it had
+            prepared in advance, measured how well each worked, and found a new
+            way to walk in less than two minutes. This is far cleverer than a
+            uniselector, because the trials are guided by a learned map of what
+            might work. But the stance is Ashby's: a machine that does not need
+            to know what went wrong, only that its performance has left the
+            acceptable range, and that will keep changing itself until it comes
+            back.
+          </p>
+
+          <p>
+            Ashby also saw the limit of his own method, and did the arithmetic
+            himself. Imagine a homeostat of a thousand units, he wrote in the
+            second edition of <em>Design for a Brain</em>, with a hundred
+            essential variables, each with an even chance of landing inside its
+            limits at any trial. On average it would need 2<sup>100</sup>
+            trials to adapt; at one trial per second, about 10<sup>22</sup>
+            years, &ldquo;a time unimaginably vaster than all astronomically
+            meaningful time.&rdquo; Yet brains adapt in minutes. Much of the
+            rest of the book is about how that is possible: adaptation becomes
+            practical only when a system can break into parts that are, for a
+            while, independent of one another, so that each small search can
+            succeed without waiting for all the others. Near
+            the end of his career, with Mark Gardner, he ran computer
+            experiments on large randomly connected systems and found that,
+            beyond a critical density of connections, such systems almost
+            always become unstable. The 1970 paper inspired Robert May's famous
+            question two years later, &ldquo;Will a Large Complex System be
+            Stable?&rdquo;, which reshaped theoretical ecology. It is not a bad
+            question to ask about systems of interacting AI agents, either.
+          </p>
+
+          <h2>Coda: The Homeostat Goes to Illinois</h2>
+
+          <p>
+            At the end of 1960 Ashby and his wife sailed from Southampton to New
+            York with their car and the homeostat, for what was meant to be a
+            year. Heinz von Foerster had offered him a professorship at the
+            University of Illinois, in the Department of Electrical Engineering,
+            and a place in the Biological Computer Laboratory, the institute von
+            Foerster had founded there in 1958 to study self-organizing systems.
+            The year became nearly a decade. When Ashby retired in 1970 he went
+            home to England and left the machine behind. According to his
+            daughter, it was damaged soon afterwards, when the area where it was
+            stored was flooded. In March 1972 he made the last entry in his
+            journal, on page 7,189. In June he learned he had an inoperable brain
+            tumour, and he died on November 15, 1972.
+          </p>
+
+          <p>
+            Wiener gave us the steersman, the controller who watches the bow and
+            corrects. Ashby gave us something stranger and, I think, just as
+            necessary now: a machine that does not know where it is going, only
+            what it must not become, and that will change itself rather than
+            cross that line. We are building systems far more capable than
+            either man imagined, and most of them are built on the first model,
+            a purpose to pursue. The questions Ashby left behind are the ones
+            that model tends to skip. Which variables are essential? Where are
+            their limits? And does the regulator watching the system have
+            enough variety to keep them there?
+          </p>
+
+          <div class="sources">
+            <h3>Sources</h3>
+            <ul>
+              <li>W. R. Ashby, <em>Design for a Brain</em> (Chapman &amp; Hall, 1952; 2nd ed. 1960, <a href="https://archive.org/details/designforbrainor00ashb">full text</a>); <em>An Introduction to Cybernetics</em> (Chapman &amp; Hall, 1956).</li>
+              <li>W. R. Ashby, &ldquo;Design for a Brain,&rdquo; <em>Electronic Engineering</em> 20 (December 1948).</li>
+              <li>J. Ashby, <a href="https://ashby.info/biography.html">Biography: W. Ross Ashby (1903-1972)</a>, and the <a href="https://ashby.info/">W. Ross Ashby Digital Archive</a> (journal, letters).</li>
+              <li>&ldquo;The Thinking Machine,&rdquo; <em>Time</em>, January 24, 1949.</li>
+              <li>N. Wiener, <em>The Human Use of Human Beings</em>, 2nd ed. (1954).</li>
+              <li>R. C. Conant and W. R. Ashby, &ldquo;Every good regulator of a system must be a model of that system,&rdquo; <a href="https://doi.org/10.1080/00207727008920220"><em>International Journal of Systems Science</em> 1 (1970)</a>.</li>
+              <li>M. R. Gardner and W. R. Ashby, &ldquo;Connectance of large dynamic (cybernetic) systems: critical values for stability,&rdquo; <a href="https://doi.org/10.1038/228784a0"><em>Nature</em> 228 (1970)</a>; R. M. May, &ldquo;Will a large complex system be stable?&rdquo; <a href="https://doi.org/10.1038/238413a0"><em>Nature</em> 238 (1972)</a>.</li>
+              <li>P. Husbands and O. Holland, &ldquo;The Ratio Club: A Hub of British Cybernetics,&rdquo; in <em>The Mechanical Mind in History</em> (MIT Press, 2008). A. Pickering, <em>The Cybernetic Brain</em> (University of Chicago Press, 2010).</li>
+              <li>E. A. Di Paolo and I. Harvey, &ldquo;Decisions and noise: the scope of evolutionary synthesis and dynamical analysis.&rdquo;</li>
+              <li>T. Salimans et al., &ldquo;Evolution Strategies as a Scalable Alternative to Reinforcement Learning,&rdquo; <a href="https://arxiv.org/abs/1703.03864">arXiv:1703.03864</a> (2017); H. Mania, A. Guy, B. Recht, &ldquo;Simple random search provides a competitive approach to reinforcement learning,&rdquo; <a href="https://arxiv.org/abs/1803.07055">arXiv:1803.07055</a> (2018).</li>
+              <li>A. Cully, J. Clune, D. Tarapore, J.-B. Mouret, &ldquo;Robots that can adapt like animals,&rdquo; <a href="https://doi.org/10.1038/nature14422"><em>Nature</em> 521 (2015)</a>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <a href="../../writings.html" class="back-link">&larr; Back to writings</a>
+
+        <footer>
+          <div class="footer-inner">
+            <span>&copy; 2026 Dotan Di Castro</span>
+            <span>Haifa, Israel</span>
+          </div>
+        </footer>
+      </div>
+    </article>
+  </body>
+</html>

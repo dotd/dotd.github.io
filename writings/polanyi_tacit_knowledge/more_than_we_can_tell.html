@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>More Than We Can Tell - Dotan Di Castro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --color-bg: #fafaf8;
+        --color-text: #1a1a1a;
+        --color-text-secondary: #555;
+        --color-accent: #2a2a2a;
+        --color-border: #e0ddd8;
+        --color-tag-bg: #f0eeea;
+        --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-serif: "Newsreader", Georgia, serif;
+      }
+
+      html {
+        font-size: 16px;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: var(--font-sans);
+        background: var(--color-bg);
+        color: var(--color-text);
+        line-height: 1.8;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: var(--color-text);
+        text-decoration-color: var(--color-border);
+        text-underline-offset: 3px;
+        transition: text-decoration-color 0.2s;
+      }
+
+      a:hover {
+        text-decoration-color: var(--color-text);
+      }
+
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        background: rgba(250, 250, 248, 0.9);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--color-border);
+      }
+
+      .nav-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 1rem 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .nav-logo {
+        font-weight: 700;
+        font-size: 1.1rem;
+        text-decoration: none;
+        letter-spacing: -0.02em;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+      }
+
+      .nav-links a {
+        font-size: 0.9rem;
+        font-weight: 500;
+        text-decoration: none;
+        color: var(--color-text-secondary);
+        transition: color 0.2s;
+      }
+
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: var(--color-text);
+      }
+
+      .container {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 0 2rem;
+      }
+
+      .article-header {
+        padding: 8rem 0 2rem;
+      }
+
+      .article-eyebrow {
+        font-family: var(--font-sans);
+        font-size: 0.78rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--color-text-secondary);
+        margin-bottom: 1.2rem;
+      }
+
+      .article-header h1 {
+        font-family: var(--font-serif);
+        font-size: clamp(2rem, 4.5vw, 3rem);
+        font-weight: 500;
+        line-height: 1.2;
+        letter-spacing: -0.015em;
+      }
+
+      .article-deck {
+        margin-top: 1.2rem;
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-size: 1.2rem;
+        line-height: 1.5;
+        color: var(--color-text-secondary);
+        max-width: 36rem;
+      }
+
+      .article-meta {
+        margin-top: 1.8rem;
+        font-size: 0.85rem;
+        color: var(--color-text-secondary);
+        letter-spacing: 0.02em;
+      }
+
+      .lang-switch {
+        margin-top: 0.8rem;
+        font-size: 0.85rem;
+        color: var(--color-text-secondary);
+      }
+
+      .lang-switch a {
+        text-decoration: none;
+        border-bottom: 1px solid var(--color-border);
+        padding-bottom: 1px;
+      }
+
+      .divider {
+        width: 100%;
+        height: 1px;
+        background: var(--color-border);
+        margin: 2.5rem 0;
+      }
+
+      .hero {
+        margin: 0 0 2.5rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .hero img {
+        max-width: 600px;
+        width: 100%;
+        height: auto;
+        display: block;
+        box-shadow: 0 6px 28px rgba(0, 0, 0, 0.12);
+      }
+
+      .hero-caption {
+        font-family: var(--font-sans);
+        font-size: 0.82rem;
+        color: var(--color-text-secondary);
+        text-align: center;
+        margin-top: 1rem;
+        max-width: 32rem;
+        line-height: 1.55;
+        font-style: italic;
+      }
+
+      .article-body p {
+        margin-bottom: 1.4rem;
+        font-family: var(--font-serif);
+        font-size: 1.18rem;
+        line-height: 1.75;
+        color: #232323;
+      }
+
+      .article-body h2 {
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-weight: 500;
+        font-size: 1.4rem;
+        line-height: 1.3;
+        margin-top: 2.6rem;
+        margin-bottom: 0.4rem;
+        color: var(--color-text);
+        letter-spacing: -0.005em;
+      }
+
+      .figure {
+        margin: 2.5rem 0 2rem;
+      }
+
+      .figure img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .figure-caption {
+        font-family: var(--font-sans);
+        font-size: 0.85rem;
+        color: var(--color-text-secondary);
+        text-align: center;
+        margin-top: 0.9rem;
+        font-style: italic;
+        line-height: 1.5;
+        max-width: 32rem;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .figure-number {
+        font-style: normal;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        color: var(--color-text);
+        margin-right: 0.25rem;
+      }
+
+      .article-body p:first-of-type::first-letter {
+        font-family: var(--font-serif);
+        font-weight: 600;
+        float: left;
+        font-size: 4.2rem;
+        line-height: 0.9;
+        padding-top: 0.4rem;
+        padding-right: 0.65rem;
+        padding-bottom: 0;
+        color: var(--color-text);
+      }
+
+      .article-body em {
+        font-style: italic;
+      }
+
+      .article-body a {
+        text-decoration: underline;
+        text-decoration-color: #c4bdb1;
+        text-underline-offset: 3px;
+      }
+
+      .article-body a:hover {
+        text-decoration-color: var(--color-text);
+      }
+
+      .back-link {
+        display: inline-block;
+        margin-top: 2rem;
+        font-size: 0.9rem;
+        color: var(--color-text-secondary);
+        text-decoration: none;
+      }
+
+      .back-link:hover {
+        color: var(--color-text);
+      }
+
+      footer {
+        margin-top: 4rem;
+        padding: 3rem 0;
+        border-top: 1px solid var(--color-border);
+      }
+
+      .footer-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.85rem;
+        color: var(--color-text-secondary);
+      }
+
+      @media (max-width: 768px) {
+        .nav-links {
+          gap: 1.2rem;
+        }
+
+        .article-body p {
+          font-size: 1.08rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .nav-links {
+          gap: 0.8rem;
+          font-size: 0.85rem;
+        }
+      }
+
+      .article-body blockquote {
+        margin: 0.4rem 0 1.8rem;
+        padding: 0.2rem 0 0.2rem 1.4rem;
+        border-left: 2px solid #c4bdb1;
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-size: 1.15rem;
+        line-height: 1.7;
+        color: #3a3a3a;
+      }
+
+      .sources {
+        margin-top: 3rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--color-border);
+      }
+
+      .sources h3 {
+        font-family: var(--font-sans);
+        font-size: 0.78rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--color-text-secondary);
+        margin-bottom: 0.8rem;
+      }
+
+      .sources ul {
+        list-style: none;
+      }
+
+      .sources li {
+        font-family: var(--font-sans);
+        font-size: 0.85rem;
+        line-height: 1.55;
+        color: var(--color-text-secondary);
+        margin-bottom: 0.5rem;
+      }
+
+      .definition {
+        margin-top: 1.8rem;
+        padding: 0.9rem 1.1rem;
+        background: var(--color-tag-bg);
+        border-left: 2px solid #c4bdb1;
+        max-width: 36rem;
+        font-family: var(--font-sans);
+        font-size: 0.92rem;
+        line-height: 1.6;
+        color: #333;
+      }
+
+      .definition-label {
+        display: block;
+        font-size: 0.72rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--color-text-secondary);
+        margin-bottom: 0.35rem;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="nav-inner">
+        <a href="../../index.html" class="nav-logo">Dotan Di Castro</a>
+        <ul class="nav-links">
+          <li><a href="../../writings.html" class="active">Writings</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <article>
+      <header class="article-header">
+        <div class="container">
+          <div class="article-eyebrow">Essay &middot; Knowledge &amp; Robotics</div>
+          <h1>More Than We Can Tell</h1>
+          <p class="article-deck">
+            Michael Polanyi showed that most of what we know cannot be put into words. That is why robots were so hard to build, and why they now learn the way apprentices do: by watching.
+          </p>
+          <div class="article-meta">By Dotan Di Castro</div>
+          <div class="lang-switch">
+            <a href="more_than_we_can_tell_he.html" lang="he" dir="rtl">גרסה עברית</a>
+          </div>
+        </div>
+      </header>
+
+      <div class="container">
+        <div class="divider"></div>
+
+        <div class="article-body">
+          <p>
+            In 1985 the engineers at Matsushita, the company now called
+            Panasonic, were building one of the first automatic home bread
+            machines, and they were stuck on the kneading. Their prototype made
+            bread that was wrong in a way nobody could put into words. So a
+            software developer on the team, Ikuko Tanaka, went to the Osaka
+            International Hotel, whose head baker was said to make the best
+            bread in the region, and asked to become his apprentice. She did not
+            interview him. She watched, copied, failed, and copied again. One day
+            she saw it: the baker was not only stretching the dough, he was
+            twisting it as he stretched. He had never mentioned it, probably
+            because he did not know he did it. The engineers spent another year
+            turning that &ldquo;twisting stretch&rdquo; into a mechanism, adding
+            ribs inside the dough case until the machine could do what the
+            baker's hands did.
+          </p>
+
+          <p>
+            The story became a classic of management writing, but it is really a
+            story about a philosopher. To teach a machine what the baker knew,
+            someone first had to become an apprentice, because the knowledge
+            could not be asked for. It could only be watched. The man who gave
+            that kind of knowledge its name, and its most famous sentence, was
+            <a href="https://en.wikipedia.org/wiki/Michael_Polanyi"
+              >Michael Polanyi</a
+            >: &ldquo;we can know more than we can tell.&rdquo; As with my
+            earlier pieces on
+            <a href="../kolmogorov_complexity_LLMs_and_humans/what_kolmogorov_saw.html"
+              >Kolmogorov</a
+            >
+            and
+            <a href="../wiener_cybernetics/the_steersman_who_feared.html"
+              >Wiener</a
+            >, this is not history of philosophy written by a specialist. It is
+            my own reading, from someone who works on robots, of an idea that
+            explains why robots were so hard to build for so long, and why they
+            have recently started to work.
+          </p>
+
+          <h2>The Chemist Who Turned to Knowing</h2>
+
+          <p>
+            Polanyi was born in Budapest on March 11, 1891, into a remarkable
+            family; his older brother was Karl Polanyi, the
+            political economist. Michael studied medicine at the University of
+            Budapest and received his medical diploma in 1914, just in time to
+            serve as a medical officer in the Austro-Hungarian army on the
+            Serbian front. While on sick leave in 1916 he wrote a doctoral thesis
+            in chemistry, on adsorption. After the upheavals of 1919 he left
+            Hungary for Germany, and Fritz Haber brought him to the Kaiser
+            Wilhelm Institute for Fiber Chemistry in Berlin in 1920; from 1923
+            he worked at the Kaiser Wilhelm Institute for Physical Chemistry. He
+            was, by any measure, a serious scientist. He did pioneering work on
+            reaction rates and on the plastic deformation of metals. Two of the
+            young men who worked with him, Eugene Wigner and Melvin Calvin, later
+            won Nobel Prizes, and so, in 1986, did his son John, for work on the
+            dynamics of chemical reactions that continued his father's.
+          </p>
+
+          <p>
+            In 1933, when the new regime began dismissing Jewish professors,
+            Polanyi resigned in protest and moved to the University of
+            Manchester as professor of physical chemistry. And there, in his
+            forties, he slowly changed fields. The Soviet campaign against
+            genetics under Lysenko, and British calls for centrally planned
+            science, convinced him that people misunderstood what science is.
+            Planners imagined that scientific knowledge was a set of explicit
+            results that could be directed like a factory's output. Polanyi
+            knew, from twenty years at the bench, that much of what a scientist
+            knows is not written in any paper: which result smells wrong, which
+            experiment is worth doing, how to make the apparatus behave. In 1948
+            Manchester created a chair in social studies for him. He gave the
+            Gifford Lectures at Aberdeen in 1951-52 and turned them into
+            <em>Personal Knowledge</em> (1958). In 1962 he gave the Terry
+            Lectures at Yale, published in 1966 as a short book called
+            <em>The Tacit Dimension</em>. He died on February 22, 1976.
+          </p>
+
+          <h2>More Than We Can Tell</h2>
+
+          <p>
+            <em>The Tacit Dimension</em> opens with the sentence that made
+            Polanyi famous: &ldquo;we can know more than we can tell.&rdquo; His
+            first example is the human face. We can recognize a face we know
+            among a thousand others, indeed among a million, and yet we usually
+            cannot say how we do it. Ask someone to describe their closest
+            friend's face precisely enough for a stranger to pick it out of a
+            crowd, and they will fail, though they themselves could do it in an
+            instant. The knowledge is real; it works every time. It is simply not
+            in the form of statements.
+          </p>
+
+          <p>
+            The rest of his examples are skills. A cyclist keeps balance by a
+            rule that physics can write down, roughly that you steer into the
+            direction you are falling, by an amount that depends on your speed.
+            Almost no cyclist knows the rule, and knowing it would not help
+            anyone ride. A swimmer, a pianist, a craftsman, a diagnostician
+            reading an X-ray all follow regularities they cannot state. Polanyi's
+            point was not that such knowledge is mystical. It was that it lives
+            in a different place: in the body, in perception, in the integration
+            of a thousand cues that never rise to attention. We attend
+            <em>from</em> them to the task, the way, in his own example, we
+            attend from the feel of a hammer in the palm to the nail we are
+            driving.
+          </p>
+
+          <p>
+            And because it cannot be stated, it cannot be transmitted by
+            stating. Polanyi argued in <em>Personal Knowledge</em> that an art
+            which cannot be specified in detail can only be passed on by
+            example: the apprentice watches the master, imitates, is corrected,
+            and in the process picks up rules that neither of them could write
+            down. This is why crafts survived for centuries in guilds and why
+            they die when a line of masters is broken. The sociologist Harry
+            Collins found the same thing in modern physics. Western laboratories
+            spent years failing to reproduce a measurement that Vladimir
+            Braginsky's group in Moscow had been making for two decades, the
+            quality factor of sapphire crystals, and trust in the result came
+            back only when the two groups did the measurement together, in the
+            same room. The paper had everything except what mattered.
+          </p>
+
+          <p>
+            He called the whole thing <em>personal</em> knowledge, and the word
+            was a provocation. Philosophy of science in the 1950s wanted
+            knowledge to be impersonal: explicit, checkable, the same for
+            everyone who followed the method. Polanyi answered that every act of
+            knowing, even in physics, rests on skills and commitments that belong
+            to a particular knower and cannot be fully handed over in words. The
+            explicit part, the published result, is real and can be checked. But
+            it floats on a much larger body of know-how, and that body is carried
+            by people, not by documents. Take the people away and the documents
+            become hard to use. Many of his critics thought this made science
+            sound subjective. I think, reading it now, that it was simply
+            accurate, and that it was the most useful thing anyone said about AI
+            before AI existed.
+          </p>
+
+          <h2>The Wall the Rules Hit</h2>
+
+          <p>
+            Artificial intelligence spent its first decades trying to tell. The
+            expert systems of the 1970s and 1980s, such as Stanford's MYCIN for
+            diagnosing blood infections, were built by &ldquo;knowledge
+            engineers&rdquo; who sat with experts and wrote down what they knew
+            as rules of the form IF this, THEN that. For narrow problems it
+            worked well. But the method had a famous limit, which Edward
+            Feigenbaum, the field's leading figure, called the knowledge
+            acquisition bottleneck: getting the knowledge out of the expert's
+            head and into rules was slow, expensive, and never finished. Read
+            with Polanyi's eyes, the bottleneck was not a practical problem. It
+            was the tacit dimension itself. The knowledge engineers could only
+            collect what the expert could tell, and the expert knew more than
+            that.
+          </p>
+
+          <p>
+            Robotics hit the same wall harder. In 1988 the roboticist Hans
+            Moravec wrote that &ldquo;it is comparatively easy to make computers
+            exhibit adult level performance on intelligence tests or playing
+            checkers, and difficult or impossible to give them the skills of a
+            one-year-old when it comes to perception and mobility.&rdquo; What we
+            call Moravec's paradox is Polanyi's paradox seen from the
+            engineering side. The skills we find hard, such as chess and
+            algebra, are the ones we learned explicitly, so we can state them
+            and program them. The skills we find effortless, such as seeing,
+            grasping, and walking, are the ones evolution and childhood built
+            below the waterline, and we have no description of them to give a
+            machine.
+          </p>
+
+          <figure class="figure">
+            <img
+              src="iceberg.svg"
+              alt="An iceberg diagram. Above the waterline, a small explicit part labeled facts, rules, textbooks. Below it, a large tacit part listing recognizing a face, balance on a bicycle, kneading dough, the feel of tissue under an instrument, and a surgeon's judgment. On the right, an arrow from 'Expert systems, 1970s-80s: interview the expert, write the rules down' points only at the tip; an arrow from 'Learning from demonstration, 2010s on: record the expert doing the task, train a model on the recordings' points below the waterline."
+            />
+            <figcaption class="figure-caption">
+              <span class="figure-number">Figure 1.</span>
+              Polanyi's iceberg and the two eras of AI. Rules could only reach
+              what experts could tell. Learning from examples reaches the rest,
+              without anyone having to tell it.
+            </figcaption>
+          </figure>
+
+          <p>
+            In 2014 the MIT economist David Autor gave the problem the name
+            Polanyi's paradox, in a paper on why computers had not replaced as
+            many jobs as people feared. Tasks that demand adaptability, common
+            sense, and judgment, he argued, resist automation because nobody can
+            write down how they are done. At the end of the paper he noted the
+            way out that computer science was already taking: instead of
+            programming the rules, build machines that learn them from human
+            examples.
+          </p>
+
+          <h2>The Machine as Apprentice</h2>
+
+          <p>
+            That is what happened. Face recognition, Polanyi's own example, was
+            never solved by writing down what makes a face a face. It was solved
+            by showing neural networks millions of labeled faces and letting them
+            find the regularities themselves. The same move has now reached
+            robotics. In imitation learning, a person performs a task while the
+            robot records everything: through teleoperation, the human drives the
+            robot's arms directly, and the camera images and joint motions become
+            training data. A policy trained on enough demonstrations learns to
+            fold a shirt, open a drawer, or insert a part, and nobody ever writes
+            a rule for how hard to pull or when to let go. Since 2023 the
+            vision-language-action models, Google DeepMind's RT-2 and Physical
+            Intelligence's &pi;<sub>0</sub> among them, have pushed this further:
+            general robot controllers trained on large mixtures of web data and
+            robot demonstrations.
+          </p>
+
+          <p>
+            There is a revealing asymmetry here. Language models had the
+            internet: trillions of words that people had already written down.
+            Robots have no such corpus, because tacit knowledge is precisely the
+            knowledge nobody writes down. To learn a physical skill a machine
+            needs the doing itself, recorded: hours of a human hand in a glove,
+            on a joystick, or on the robot's own controls. That is why so much
+            of today's robotics effort goes into collecting demonstrations, with
+            fleets of teleoperated arms and people performing household tasks
+            in front of cameras. Feigenbaum's knowledge acquisition bottleneck has not
+            disappeared. It has changed shape. It used to be measured in hours
+            of interviews with experts; now it is measured in hours of experts
+            doing the work.
+          </p>
+
+          <p>
+            Look at this through Polanyi and it is Ikuko Tanaka's story with the
+            roles reversed. She became an apprentice so that she could extract
+            the tacit knowledge, state it, and build it into a machine. Today
+            the machine is the apprentice. It watches the master, imitates, is
+            corrected, and absorbs the twisting stretch without anyone ever
+            noticing that there was a twist to name. The knowledge moves from
+            one body to another by example, exactly as Polanyi said a craft must,
+            except that the second body is made of motors and weights.
+          </p>
+
+          <p>
+            And here is the part I find most striking. The machine does not
+            make the knowledge explicit. It learns it tacitly too. A trained
+            policy knows how to fold the shirt in the same way the baker knew
+            how to knead: in millions of numbers that work, not in statements
+            anyone can read. The tacit dimension was not conquered. It was
+            copied, and it stayed tacit on the way across.
+          </p>
+
+          <h2>The Surgeon's Hands</h2>
+
+          <p>
+            Few skills are as tacit as surgery. A surgeon feels how much tension
+            a suture can take, sees that a tissue plane is the right one, senses
+            that a vessel is too close. Ask an expert how they know, and you get
+            the honest answer of every craftsman: experience. This is why
+            surgical training has always been an apprenticeship, captured in the
+            old residency motto &ldquo;see one, do one, teach one.&rdquo; The
+            textbook supplies the explicit tip of the iceberg; the years in the
+            operating room, beside someone who already knows, supply the rest.
+          </p>
+
+          <p>
+            Surgical robotics is now running the same experiment as the rest of
+            robotics. The first generation of surgical robots, which I described
+            in
+            <a href="../medical_robotics_and_AI/the_surgeons_new_hands.html"
+              >The Surgeon's New Hands</a
+            >, records everything the surgeon does through it: every motion of
+            the instruments and every frame of the camera. That makes the
+            surgeon, without intending it, a demonstrator. Research groups have
+            begun to train policies on such recordings. In 2024 the Surgical
+            Robot Transformer learned tissue manipulation, needle handling, and
+            knot-tying on a da Vinci system from demonstrations, and in 2025 its
+            successor, SRT-H, performed the clipping and cutting phase of a
+            gallbladder removal on eight specimens outside the body, without a
+            human hand on the controls. These are laboratory results, not
+            clinical ones. But their method is the apprenticeship in Figure 2: a
+            master demonstrates, the apprentice tries, the master corrects.
+          </p>
+
+          <figure class="figure">
+            <img
+              src="apprenticeship.svg"
+              alt="Two loops. Top, human to human: a master surgeon demonstrates to an apprentice, who tries in supervised practice; the master corrects, and the loop repeats for years. Bottom, human to machine: a surgeon's recorded demonstrations train a learned policy; the robot attempts the task; the surgeon approves or corrects, and the corrections become new data. A note says that in both rows neither the apprentice nor the policy can fully state what it learned."
+            />
+            <figcaption class="figure-caption">
+              <span class="figure-number">Figure 2.</span>
+              The apprenticeship, twice. The knowledge moves by example in both
+              loops, and in neither is it ever written down.
+            </figcaption>
+          </figure>
+
+          <p>
+            This raises a question that is not technical. If the surgeon's tacit
+            skill can be absorbed by a machine, what happens to the human
+            apprenticeship that used to carry it? Residents learn by doing the
+            routine parts of an operation under supervision; those are exactly
+            the parts a robot will take over first. A generation that watches
+            the machine do the routine steps may reach the difficult moments
+            without the years of feel that the routine steps used to give. I
+            raised the same worry, through Wiener, in the
+            <a href="../wiener_cybernetics/the_steersman_who_feared.html"
+              >operating-room section of the previous essay</a
+            >: the human who supervises the robot is the last line of feedback,
+            and a supervisor's judgment is itself tacit knowledge that has to be
+            learned somewhere. There is a hopeful version too. Recorded
+            demonstrations can travel. A master's technique, captured in a
+            policy, could reach hospitals that have never had that master, and
+            the same recordings could be used to train humans, not only
+            machines.
+          </p>
+
+          <h2>Knowledge No One Has Stated</h2>
+
+          <p>
+            The expert systems had one virtue that is easy to forget: you could
+            read them. If MYCIN made a recommendation, you could ask why and get
+            the chain of rules back. A doctor could disagree with a rule and
+            change it. The knowledge was poor, but it was inspectable. The
+            learned policy is the opposite. It may be far better than any rule
+            book, and it cannot be read at all. It knows more than it can tell,
+            and so do we about it.
+          </p>
+
+          <p>
+            This is where Polanyi meets the question of alignment. Wiener asked
+            that we be &ldquo;quite sure that the purpose put into the
+            machine is the purpose which we really desire.&rdquo; But when the
+            purpose and the skill were transferred tacitly, by example, there is
+            no written purpose to check. What the robot learned from a thousand
+            demonstrations is whatever regularity explains them, and that may be
+            the surgeon's real intent, or it may be some habit that happened to
+            correlate with it, a colorful imitation of the purpose in Wiener's
+            phrase. The surgeon cannot tell us exactly what they meant, and the
+            policy cannot tell us exactly what it learned.
+          </p>
+
+          <p>
+            I do not think that makes the problem hopeless, and Polanyi himself
+            suggests why. We have always trusted people whose knowledge we
+            cannot read. We do not certify surgeons by asking them to write down
+            their skill; we watch them operate, under supervision, case after
+            case, in varied conditions, until we trust them, and we keep
+            watching after that. The tools that are emerging for checking learned
+            systems look much like this: evaluation on carefully chosen cases,
+            monitoring in use, staged autonomy, and research into reading what a
+            network has actually learned. In effect, we are learning to examine
+            apprentices we cannot interview.
+          </p>
+
+          <p>
+            Polanyi's paradox, then, was never solved. It was bypassed, and in
+            being bypassed it was passed on. The machines now share our
+            condition: they know more than they can tell. Ikuko Tanaka had to
+            become an apprentice to teach a machine. Now the machine is the
+            apprentice, and our job has become the master's oldest one, deciding
+            when the apprentice is ready.
+          </p>
+
+          <div class="sources">
+            <h3>Sources</h3>
+            <ul>
+              <li>M. Polanyi, <em>Personal Knowledge: Towards a Post-Critical Philosophy</em> (1958; Gifford Lectures, Aberdeen, 1951-52); <em>The Tacit Dimension</em> (1966; Terry Lectures, Yale, 1962), p. 4.</li>
+              <li>I. Nonaka and H. Takeuchi, <em>The Knowledge-Creating Company</em> (1995), on the Matsushita home bread machine; summarized in <a href="https://en.wikipedia.org/wiki/Tacit_knowledge">Tacit knowledge</a>.</li>
+              <li>H. M. Collins, on the transfer of tacit knowledge between laboratories (the sapphire quality-factor measurements); summarized in <a href="https://en.wikipedia.org/wiki/Tacit_knowledge">Tacit knowledge</a>.</li>
+              <li>B. G. Buchanan and E. H. Shortliffe, <em>Rule-Based Expert Systems: The MYCIN Experiments</em> (1984); E. A. Feigenbaum, &ldquo;The Art of Artificial Intelligence,&rdquo; <a href="https://ijcai.org/proceedings/1977/231">IJCAI 1977</a>.</li>
+              <li>H. Moravec, <em>Mind Children</em> (Harvard University Press, 1988), p. 15.</li>
+              <li>D. Autor, &ldquo;Polanyi's Paradox and the Shape of Employment Growth,&rdquo; <a href="https://www.nber.org/papers/w20485">NBER Working Paper 20485</a> (2014).</li>
+              <li>A. Brohan et al., RT-2 (2023); K. Black et al., &pi;<sub>0</sub> (Physical Intelligence, 2024).</li>
+              <li>J. W. Kim et al., Surgical Robot Transformer, <a href="https://arxiv.org/abs/2407.12998">CoRL 2024</a>; SRT-H, <a href="https://www.science.org/doi/10.1126/scirobotics.adt5254"><em>Science Robotics</em> (2025)</a>.</li>
+              <li><a href="https://en.wikipedia.org/wiki/Michael_Polanyi">Michael Polanyi</a> (biography); <a href="https://www.nobelprize.org/prizes/chemistry/1986/polanyi/biographical/">John C. Polanyi, Nobel biography</a>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <a href="../../writings.html" class="back-link">&larr; Back to writings</a>
+
+        <footer>
+          <div class="footer-inner">
+            <span>&copy; 2026 Dotan Di Castro</span>
+            <span>Haifa, Israel</span>
+          </div>
+        </footer>
+      </div>
+    </article>
+  </body>
+</html>

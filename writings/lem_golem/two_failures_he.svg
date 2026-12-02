@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" role="img" aria-label="תרשים להמחשה, לא נתונים: עד כמה מכונה ממלאת את התכלית שניתנה לה, ככל שיכולתה גדלה. המכונה של וינר, קו שטוח, ממלאת את התכלית כפשוטה בכל רמת יכולת, גם היכן שלא התכוונו. הגולם של לם ממלא את התכלית עד לקו מקווקו שמסומן כסף האקסיולוגי, ואז מחויבותו לתכלית צונחת, כשהוא מטיל ספק בכל עיקרון שהוטבע בו.">
+  <style>
+    text { font-family: 'Noto Sans Hebrew', 'Inter', -apple-system, sans-serif; }
+    .title { font-size: 23px; font-weight: 700; fill: #1a1a1a; direction: rtl; }
+    .sub { font-size: 13px; fill: #555; direction: rtl; }
+    .ax { font-size: 12px; fill: #555; direction: rtl; }
+    .m { font-size: 12px; fill: #5a4a30; direction: rtl; }
+    .a { font-size: 12px; fill: #8f7f58; direction: rtl; }
+    .note { font-size: 12px; fill: #555; direction: rtl; }
+  </style>
+
+  <text class="title" x="882" y="34" text-anchor="start">שתי דרכים שבהן תכלית נכשלת</text>
+  <text class="sub" x="882" y="58" text-anchor="start">המחשה של הטיעון, לא נתונים.</text>
+
+  <rect x="870" y="78" width="12" height="12" fill="#5a4a30"/>
+  <text class="m" x="862" y="89" text-anchor="start">וינר, 1960: השוליה המילולי</text>
+  <rect x="580" y="78" width="12" height="12" fill="#8f7f58"/>
+  <text class="a" x="572" y="89" text-anchor="start">לם, 1981: הגולם שהולך לדרכו</text>
+
+  <line x1="790" y1="120" x2="790" y2="390" stroke="#c4bdb1" stroke-width="1.5"/>
+  <line x1="40" y1="390" x2="790" y2="390" stroke="#c4bdb1" stroke-width="1.5"/>
+  <text class="ax" x="800" y="148" text-anchor="end">במלואה</text>
+  <text class="ax" x="800" y="384" text-anchor="end">כלל לא</text>
+  <text class="ax" x="255" y="-866" transform="rotate(90)" text-anchor="middle">ממלא את התכלית שניתנה לו</text>
+  <text class="ax" x="40" y="412" text-anchor="end">&#8592; יכולת</text>
+
+  <line x1="400" y1="150" x2="400" y2="390" stroke="#a89878" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <line x1="400" y1="390" x2="400" y2="428" stroke="#a89878" stroke-width="1" stroke-dasharray="2 3"/>
+  <text class="note" x="392" y="440" text-anchor="start">&#8220;הסף האקסיולוגי&#8221;</text>
+
+  <line x1="50" y1="144" x2="790" y2="144" stroke="#5a4a30" stroke-width="3"/>
+  <text class="m" x="50" y="132" text-anchor="end">עושה בדיוק את מה שנאמר לו, גם את מה שלא התכוונו</text>
+
+  <path d="M790,160 L430,160 C360,160 340,330 250,360 C180,380 110,382 50,382" stroke="#8f7f58" stroke-width="3" fill="none"/>
+  <text class="a" x="304" y="250" text-anchor="start">מטיל ספק &#8220;בכל עיקרון</text>
+  <text class="a" x="304" y="266" text-anchor="start">שהוטבע בו&#8221;</text>
+  <text class="note" x="770" y="186" text-anchor="start">מתחת לסף, השניים נראים זהים</text>
+</svg>

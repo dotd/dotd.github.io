@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" role="img" aria-label="Two apprenticeship loops. Top: the human apprenticeship. A master surgeon demonstrates; an apprentice watches and practices under supervision; the master corrects; the loop repeats for years, and the knowledge passes without being stated. Bottom: the machine apprenticeship. A surgeon demonstrates on a robot, and the motions and video are recorded; a learned policy is trained on the recordings; the robot attempts the task; the surgeon approves or corrects, and the corrections become new data. The knowledge passes, and is still never stated.">
+  <style>
+    text { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .title { font-size: 23px; font-weight: 700; fill: #1a1a1a; }
+    .sub { font-size: 13px; fill: #555; }
+    .row { font-size: 12px; font-weight: 600; fill: #555; letter-spacing: 0.04em; }
+    .box { fill: #f0eeea; stroke: #5a4a30; stroke-width: 1.5; }
+    .hum { fill: #5a4a30; }
+    .lbl { font-size: 13px; font-weight: 600; fill: #1a1a1a; }
+    .lblw { font-size: 13px; font-weight: 600; fill: #fff; }
+    .note { font-size: 12px; fill: #555; }
+    .arrow { stroke: #1a1a1a; stroke-width: 1.5; fill: none; marker-end: url(#ah); }
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/></marker>
+  </defs>
+
+  <text class="title" x="18" y="34">Two Apprenticeships</text>
+  <text class="sub" x="18" y="58">In both, the knowledge moves by example. In neither is it ever written down.</text>
+
+  <!-- top row -->
+  <text class="row" x="18" y="98">HUMAN TO HUMAN</text>
+  <rect class="hum" x="18" y="112" width="160" height="56" rx="6"/>
+  <text class="lblw" x="98" y="145" text-anchor="middle">Master surgeon</text>
+  <rect class="box" x="290" y="112" width="160" height="56" rx="6"/>
+  <text class="lbl" x="370" y="145" text-anchor="middle">Apprentice</text>
+  <rect class="box" x="562" y="112" width="190" height="56" rx="6"/>
+  <text class="lbl" x="657" y="145" text-anchor="middle">Supervised practice</text>
+  <path class="arrow" d="M178,140 L288,140"/>
+  <text class="note" x="233" y="132" text-anchor="middle">demonstrates</text>
+  <path class="arrow" d="M450,140 L560,140"/>
+  <text class="note" x="505" y="132" text-anchor="middle">tries</text>
+  <path class="arrow" d="M657,168 L657,198 L98,198 L98,170"/>
+  <text class="note" x="377" y="216" text-anchor="middle">corrects, and the loop repeats for years</text>
+
+  <!-- bottom row -->
+  <text class="row" x="18" y="272">HUMAN TO MACHINE</text>
+  <rect class="hum" x="18" y="286" width="160" height="56" rx="6"/>
+  <text class="lblw" x="98" y="319" text-anchor="middle">Surgeon</text>
+  <rect class="box" x="236" y="286" width="150" height="56" rx="6"/>
+  <text class="lbl" x="311" y="310" text-anchor="middle">Recorded</text>
+  <text class="lbl" x="311" y="328" text-anchor="middle">demonstrations</text>
+  <rect class="box" x="444" y="286" width="150" height="56" rx="6"/>
+  <text class="lbl" x="519" y="319" text-anchor="middle">Learned policy</text>
+  <rect class="box" x="652" y="286" width="150" height="56" rx="6"/>
+  <text class="lbl" x="727" y="319" text-anchor="middle">Robot attempts</text>
+  <path class="arrow" d="M178,314 L234,314"/>
+  <path class="arrow" d="M386,314 L442,314"/>
+  <text class="note" x="415" y="306" text-anchor="middle">trains</text>
+  <path class="arrow" d="M594,314 L650,314"/>
+  <path class="arrow" d="M727,342 L727,372 L98,372 L98,344"/>
+  <text class="note" x="412" y="390" text-anchor="middle">approves or corrects; the corrections become new data</text>
+
+  <text class="note" x="18" y="440">Below the waterline in both rows: the apprentice cannot fully state what it learned, and neither can the policy.</text>
+</svg>

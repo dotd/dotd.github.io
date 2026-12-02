@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" role="img" aria-label="Illustrative chart, not data: how closely a machine follows the purpose it was given, as its capability grows. Wiener's machine, a flat line, follows the purpose literally at every level of capability, including where we did not mean it. Lem's golem follows the purpose until a dashed line marked the axiological threshold, then its adherence falls away as it questions every principle instilled in it.">
+  <style>
+    text { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .title { font-size: 23px; font-weight: 700; fill: #1a1a1a; }
+    .sub { font-size: 13px; fill: #555; }
+    .ax { font-size: 12px; fill: #555; }
+    .m { font-size: 12px; fill: #5a4a30; }
+    .a { font-size: 12px; fill: #8f7f58; font-style: italic; }
+    .note { font-size: 12px; fill: #555; }
+  </style>
+
+  <text class="title" x="18" y="34">Two Ways a Purpose Can Fail</text>
+  <text class="sub" x="18" y="58">An illustration of the argument, not data.</text>
+
+  <!-- legend -->
+  <rect x="18" y="78" width="12" height="12" fill="#5a4a30"/>
+  <text class="m" x="36" y="89">Wiener, 1960: the literal apprentice</text>
+  <rect x="300" y="78" width="12" height="12" fill="#8f7f58"/>
+  <text class="a" x="318" y="89">Lem, 1981: the golem that walks away</text>
+
+  <!-- axes -->
+  <line x1="110" y1="120" x2="110" y2="390" stroke="#c4bdb1" stroke-width="1.5"/>
+  <line x1="110" y1="390" x2="860" y2="390" stroke="#c4bdb1" stroke-width="1.5"/>
+  <text class="ax" x="100" y="148" text-anchor="end">fully</text>
+  <text class="ax" x="100" y="384" text-anchor="end">not at all</text>
+  <text class="ax" x="-255" y="40" transform="rotate(-90)" text-anchor="middle">follows the purpose it was given</text>
+  <text class="ax" x="860" y="412" text-anchor="end">capability &#8594;</text>
+
+  <!-- threshold -->
+  <line x1="500" y1="150" x2="500" y2="390" stroke="#a89878" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text class="note" x="508" y="440">the &#8220;axiological threshold&#8221;</text>
+  <line x1="500" y1="390" x2="500" y2="428" stroke="#a89878" stroke-width="1" stroke-dasharray="2 3"/>
+
+  <!-- Wiener line -->
+  <line x1="110" y1="144" x2="850" y2="144" stroke="#5a4a30" stroke-width="3"/>
+  <text class="m" x="850" y="132" text-anchor="end">does exactly what it was told, including what we did not mean</text>
+
+  <!-- Lem line -->
+  <path d="M110,160 L470,160 C540,160 560,330 650,360 C720,380 790,382 850,382" stroke="#8f7f58" stroke-width="3" fill="none"/>
+  <text class="a" x="596" y="250">questions &#8220;every principle</text>
+  <text class="a" x="596" y="266">instilled in it&#8221;</text>
+  <text class="note" x="130" y="186">below the threshold, the two look the same</text>
+</svg>

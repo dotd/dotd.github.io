@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" role="img" aria-label="An iceberg of knowledge. Above the waterline, the small explicit part: facts, rules, textbooks, procedures. Below it, the much larger tacit part: recognizing a face, keeping balance on a bicycle, kneading dough, the feel of tissue under an instrument, a surgeon's judgment. On the right, two eras of AI. Expert systems of the 1970s and 1980s wrote knowledge down as rules and reached only the part above the waterline. Learning from demonstration, from the 2010s on, learns from recordings of people doing the task and reaches below it.">
+  <style>
+    text { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    .title { font-size: 23px; font-weight: 700; fill: #1a1a1a; }
+    .sub { font-size: 13px; fill: #555; }
+    .zone { font-size: 12px; font-weight: 600; fill: #555; letter-spacing: 0.04em; }
+    .item { font-size: 13px; fill: #1a1a1a; }
+    .itemw { font-size: 13px; fill: #fafaf8; }
+    .h { font-size: 15px; font-weight: 700; fill: #1a1a1a; }
+    .note { font-size: 12px; fill: #555; }
+    .arrow { stroke: #1a1a1a; stroke-width: 1.6; fill: none; marker-end: url(#ah); }
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a1a1a"/></marker>
+  </defs>
+
+  <text class="title" x="18" y="34">What Each Era Could Capture</text>
+  <text class="sub" x="18" y="58">Polanyi&#8217;s iceberg: the part of knowledge we can state is the small part.</text>
+
+  <!-- water -->
+  <rect x="18" y="160" width="864" height="320" fill="#eef0ef"/>
+  <line x1="18" y1="160" x2="882" y2="160" stroke="#8a9a9a" stroke-width="1.5"/>
+  <text class="zone" x="874" y="152" text-anchor="end">EXPLICIT: CAN BE TOLD</text>
+  <text class="zone" x="874" y="182" text-anchor="end">TACIT: KNOWN, BUT NOT TOLD</text>
+
+  <!-- iceberg -->
+  <polygon points="250,92 300,80 350,100 380,160 220,160" fill="#f0eeea" stroke="#5a4a30" stroke-width="1.5"/>
+  <polygon points="220,160 380,160 470,230 500,330 440,440 300,465 160,430 110,320 140,220" fill="#5a4a30" stroke="#5a4a30" stroke-width="1.5"/>
+  <text class="item" x="300" y="122" text-anchor="middle">facts, rules,</text>
+  <text class="item" x="300" y="140" text-anchor="middle">textbooks</text>
+
+  <text class="itemw" x="305" y="222" text-anchor="middle">recognizing a face</text>
+  <text class="itemw" x="305" y="262" text-anchor="middle">balance on a bicycle</text>
+  <text class="itemw" x="305" y="302" text-anchor="middle">kneading dough</text>
+  <text class="itemw" x="305" y="342" text-anchor="middle">the feel of tissue under an instrument</text>
+  <text class="itemw" x="305" y="382" text-anchor="middle">a surgeon&#8217;s judgment</text>
+
+  <!-- era 1 -->
+  <text class="h" x="560" y="96">Expert systems, 1970s-80s</text>
+  <text class="note" x="560" y="116">Interview the expert, write the rules down.</text>
+  <path class="arrow" d="M555,110 L392,120"/>
+  <text class="note" x="560" y="136">Reaches only what can be told.</text>
+
+  <!-- era 2 -->
+  <text class="h" x="560" y="290">Learning from demonstration, 2010s-</text>
+  <text class="note" x="560" y="310">Record the expert doing the task,</text>
+  <text class="note" x="560" y="328">train a model on the recordings.</text>
+  <path class="arrow" d="M555,300 L480,300"/>
+  <text class="note" x="560" y="348">Reaches below the waterline, without</text>
+  <text class="note" x="560" y="366">anyone ever stating the rules.</text>
+</svg>
